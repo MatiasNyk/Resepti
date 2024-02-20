@@ -1,0 +1,55 @@
+<!-- Kirjautumismodaali -->
+<div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel" aria-hidden="true">
+	<div class="modal-dialog" role="document">
+	  <div class="modal-content">
+		<div class="modal-header">
+		  <h5 class="modal-title" id="loginModalLabel">Kirjaudu sisään</h5>
+		  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+			<span aria-hidden="true">&times;</span>
+		  </button>
+		</div>
+		<div class="modal-body">
+		  <form>
+			<div class="form-group">
+			  <label for="loginUsername">Nimimerkki tai sähköpostiosoite</label>
+			  <input type="text" class="form-control" id="loginUsername" placeholder="Syötä nimimerkki tai sähköpostiosoite">
+			</div>
+			<div class="form-group">
+			  <label for="loginPassword">Salasana</label>
+			  <input type="password" class="form-control" id="loginPassword" placeholder="Syötä salasana">
+			</div>
+			<div class="form-check mb-2">
+			  <input type="checkbox" class="form-check-input" id="forgotPasswordCheckbox">
+			  <label class="form-check-label" for="forgotPasswordCheckbox">Unohtunut salasana</label>
+			</div>
+			<div class="form-group" id="forgotPasswordSection" style="display: none;">
+			  <label for="forgotPassword">Syötä sähköpostiosoite salasanan palautusta varten.</label>
+			  <input type="email" class="form-control" id="forgotPassword" placeholder="Syötä sähköpostiosoite">
+			  <button type="button" class="btn btn-success mt-2 float-right" id="resetPasswordButton">Palauta salasana</button>
+			  <br>
+			</div>
+			<button type="button" class="btn btn-secondary" data-dismiss="modal">Peruuta</button>
+			<button type="submit" class="btn btn-primary">Kirjaudu</button>
+		  </form>
+		</div>
+	  </div>
+	</div>
+  </div>
+
+  <script>
+	$(document).ready(function(){
+	  $('#forgotPasswordCheckbox').change(function(){
+		if(this.checked){
+		  $('#forgotPasswordSection').show();
+		} else {
+		  $('#forgotPasswordSection').hide();
+		}
+	  });
+  
+	  $('#resetPasswordButton').click(function(){
+		// Tässä voit lisätä koodin salasanan palautuksen toiminnallisuudelle
+		alert('Salasana palautettu sähköpostiin.');
+		// Tämä on vain esimerkki, oikea toiminnallisuus tulee liittää palvelimen puolelle
+	  });
+	});
+  </script>

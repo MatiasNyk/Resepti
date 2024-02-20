@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Reseptisovellus</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <a class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="#">Etusivu <span class="sr-only">(current)</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Reseptit</a>
+          </li>
+          <!-- Kommentoi "Suosikit" osio toistaiseksi ulos
+          <li class="nav-item">
+            <a class="nav-link" href="#">Suosikit</a>
+          </li>
+          -->
+          <li class="nav-item">
+			<a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
+		  </li>
+          <li class="nav-item">
+            <a class="nav-link font-weight-bold" href="#">Rekisteröidy</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Kirjautumismodaali -->
+<div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel" aria-hidden="true">
+	<div class="modal-dialog" role="document">
+	  <div class="modal-content">
+		<div class="modal-header">
+		  <h5 class="modal-title" id="loginModalLabel">Kirjaudu sisään</h5>
+		  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+			<span aria-hidden="true">&times;</span>
+		  </button>
+		</div>
+		<div class="modal-body">
+		  <form>
+			<div class="form-group">
+			  <label for="loginUsername">Nimimerkki tai sähköposti</label>
+			  <input type="text" class="form-control" id="loginUsername" placeholder="Syötä nimimerkki tai sähköposti">
+			</div>
+			<div class="form-group">
+			  <label for="loginPassword">Salasana</label>
+			  <input type="password" class="form-control" id="loginPassword" placeholder="Syötä salasana">
+			</div>
+			<div class="form-check mb-2">
+			  <input type="checkbox" class="form-check-input" id="forgotPasswordCheckbox">
+			  <label class="form-check-label" for="forgotPasswordCheckbox">Unohtunut salasana</label>
+			</div>
+			<div class="form-group" id="forgotPasswordSection" style="display: none;">
+			  <label for="forgotPassword">Syötä sähköpostiosoite palautusta varten</label>
+			  <input type="email" class="form-control" id="forgotPassword" placeholder="Syötä sähköpostiosoite">
+			  <button type="button" class="btn btn-primary mt-2" id="resetPasswordButton">Palauta salasana</button>
+			</div>
+			<button type="button" class="btn btn-secondary" data-dismiss="modal">Peruuta</button>
+			<button type="submit" class="btn btn-primary">Kirjaudu</button>
+		  </form>
+		</div>
+	  </div>
+	</div>
+  </div>
+
+<div class="container mt-4">
+  <h2>Tervetuloa Reseptisovellukseen!</h2>
+  <p class="lead mt-4">Selaa herkullisia reseptejä ja löydä uusia makuelämyksiä.</p>
+  <!-- <p class="lead">Kirjaudu sisään tai rekisteröidy käyttäjäksi aloittaaksesi.</p> -->
+</div>
+
+<!-- Hakupalkki resepteille -->
+<div class="container mt-3 mb-3">
+	<form class="form-inline">
+	  <input class="form-control mr-sm-2" type="search" placeholder="Etsi reseptejä" aria-label="Search">
+	  <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Hae</button>
+	</form>
+  </div>
+
+<br>
+
+<!-- Reseptit (esimerkkidataa), pitää hakea tietokannasta tiedot -->
+<div class="container">
+  <h3>Uusimmat reseptit</h3>
+  <br>
+  <div class="card-deck">
+    <div class="card">
+      <img src="recipe1.jpg" class="card-img-top" alt="Ruokakuva">
+      <div class="card-body">
+        <h5 class="card-title">Herkullinen pasta</h5>
+        <p class="card-text">Tämä resepti opastaa tekemään herkullisen pastan tomaattikastikkeessa.</p>
+        <a href="#" class="btn btn-primary">Lue lisää</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="recipe2.jpg" class="card-img-top" alt="Ruokakuva">
+      <div class="card-body">
+        <h5 class="card-title">Kesäinen salaatti</h5>
+        <p class="card-text">Raikas salaatti kesäisistä vihanneksista ja yrttikastikkeesta.</p>
+        <a href="#" class="btn btn-primary">Lue lisää</a>
+      </div>
+    </div>
+    <!-- Lisää tarvittaessa lisää reseptejä samalla kaavalla -->
+  </div>
+</div>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+<script>
+  $(document).ready(function(){
+    $('#forgotPasswordCheckbox').change(function(){
+      if(this.checked){
+        $('#forgotPasswordSection').show();
+      } else {
+        $('#forgotPasswordSection').hide();
+      }
+    });
+
+    $('#resetPasswordButton').click(function(){
+      // Tässä voit lisätä koodin salasanan palautuksen toiminnallisuudelle
+      alert('Salasana palautettu sähköpostiin.');
+      // Tämä on vain esimerkki, oikea toiminnallisuus tulee liittää palvelimen puolelle
+    });
+  });
+</script>
+
+</body>
+</html>
+
+<!---VANHA TOIMIVA VERSIO--->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Reseptisovellus</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <a class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="#">Etusivu <span class="sr-only">(current)</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Reseptit</a>
+          </li>
+          <!-- Kommentoi "Suosikit" osio toistaiseksi ulos
+          <li class="nav-item">
+            <a class="nav-link" href="#">Suosikit</a>
+          </li>
+          -->
+          <li class="nav-item">
+            <a class="nav-link font-weight-bold" href="#">Kirjaudu sisään</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link font-weight-bold" href="#">Rekisteröidy</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="container mt-4">
+  <h2>Tervetuloa Reseptisovellukseen!</h2>
+  <p class="lead mt-4">Selaa herkullisia reseptejä ja löydä uusia makuelämyksiä.</p>
+  <!-- <p class="lead">Kirjaudu sisään tai rekisteröidy käyttäjäksi aloittaaksesi.</p> -->
+</div>
+
+<!-- Hakupalkki resepteille -->
+<div class="container mt-3 mb-3">
+	<form class="form-inline">
+	  <input class="form-control mr-sm-2" type="search" placeholder="Etsi reseptejä" aria-label="Search">
+	  <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Hae</button>
+	</form>
+  </div>
+
+<br>
+
+<!-- Reseptit (esimerkkidataa), pitää hakea tietokannasta tiedot -->
+<div class="container">
+  <h3>Uusimmat reseptit</h3>
+  <br>
+  <div class="card-deck">
+    <div class="card">
+      <img src="recipe1.jpg" class="card-img-top" alt="Ruokakuva">
+      <div class="card-body">
+        <h5 class="card-title">Herkullinen pasta</h5>
+        <p class="card-text">Tämä resepti opastaa tekemään herkullisen pastan tomaattikastikkeessa.</p>
+        <a href="#" class="btn btn-primary">Lue lisää</a>
+      </div>
+    </div>
+    <div class="card">
+      <img src="recipe2.jpg" class="card-img-top" alt="Ruokakuva">
+      <div class="card-body">
+        <h5 class="card-title">Kesäinen salaatti</h5>
+        <p class="card-text">Raikas salaatti kesäisistä vihanneksista ja yrttikastikkeesta.</p>
+        <a href="#" class="btn btn-primary">Lue lisää</a>
+      </div>
+    </div>
+    <!-- Lisää tarvittaessa lisää reseptejä samalla kaavalla -->
+  </div>
+</div>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

@@ -31,8 +31,8 @@
           </li>
           -->
           <li class="nav-item">
-            <a class="nav-link font-weight-bold" href="#">Kirjaudu sisään</a>
-          </li>
+			<a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
+		  </li>
           <li class="nav-item">
             <a class="nav-link font-weight-bold" href="#">Rekisteröidy</a>
           </li>
@@ -41,6 +41,22 @@
     </div>
   </nav>
 </header>
+
+<!-- Lisätty kirjautumismodaaliin viittaava tiedosto -->
+<!-- Modaalin lataaminen tapahtuu tarvittaessa -->
+<div id="loginModalContainer"></div>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script>
+  if (typeof jQuery === 'undefined') {
+    document.write('<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"><\/script>');
+  }
+</script>
+<script>
+  $(document).ready(function(){
+    $("#loginModalContainer").load("login-modal.html");
+  });
+</script>
 
 <div class="container mt-4">
   <h2>Tervetuloa Reseptisovellukseen!</h2>
@@ -84,9 +100,21 @@
 </div>
 
 <!-- Bootstrap JS and dependencies -->
-<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+<!-- <script>
+  if (typeof jQuery === 'undefined') {
+    document.write('<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"><\/script>');
+  }
+</script>
+<script>
+  $(document).ready(function(){
+    $.get("login-modal.html", function(data) {
+      $("#loginModalContainer").html(data);
+    });
+  });
+</script>-->
 
 </body>
 </html>
