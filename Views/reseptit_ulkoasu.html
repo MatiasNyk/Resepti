@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Reseptit</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+
+<body>
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Etusivu</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Reseptit <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link font-weight-bold" href="#">Rekisteröidy</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+</header>
+
+<div class="container mt-4">
+    <p class="lead mt-4">Selaa herkullisia reseptejä ja löydä uusia makuelämyksiä.</p>
+    <p class="lead mt-4">Jos haluat nähdä kaikki reseptit, kirjaudu sisään tai rekisteröidy käyttäjäksi.</p>
+</div>
+
+<!-- Hakupalkki resepteille -->
+<div class="container mt-3 mb-3">
+    <form class="form-inline">
+        <input class="form-control mr-sm-2" type="search" placeholder="Etsi reseptejä" aria-label="Search">
+        <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Hae</button>
+    </form>
+</div>
+
+<!-- Reseptikortit -->
+<div class="container">
+    <h3>Uusimmat reseptit</h3>
+    <br>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <img src="resepti1.jpg" class="card-img-top" alt="Resepti1">
+                <div class="card-body">
+                    <h5 class="card-title">Reseptin nimi 1</h5>
+                    <p class="card-text">Tässä on reseptin 1 lyhyt kuvaus.</p>
+                    <a href="#" class="btn btn-outline-primary stretched-link">Katso resepti</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <img src="resepti2.jpg" class="card-img-top" alt="Resepti2">
+                <div class="card-body">
+                    <h5 class="card-title">Reseptin nimi 2</h5>
+                    <p class="card-text">Tässä on reseptin 2 lyhyt kuvaus.</p>
+                    <a href="#" class="btn btn-outline-primary stretched-link">Katso resepti</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <img src="resepti3.jpg" class="card-img-top" alt="Resepti3">
+                <div class="card-body">
+                    <h5 class="card-title">Reseptin nimi 3</h5>
+                    <p class="card-text">Tässä on reseptin 3 lyhyt kuvaus.</p>
+                    <a href="#" class="btn btn-outline-primary stretched-link">Katso resepti</a>
+                </div>
+            </div>
+        </div>
+    </div><br>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <img src="resepti4.jpg" class="card-img-top" alt="Resepti4">
+                <div class="card-body">
+                    <h5 class="card-title">Reseptin nimi 4</h5>
+                    <p class="card-text">Tässä on reseptin 4 lyhyt kuvaus.</p>
+                    <a href="#" class="btn btn-outline-primary stretched-link">Katso resepti</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <img src="resepti5.jpg" class="card-img-top" alt="Resepti5">
+                <div class="card-body">
+                    <h5 class="card-title">Reseptin nimi 5</h5>
+                    <p class="card-text">Tässä on reseptin 5 lyhyt kuvaus.</p>
+                    <a href="#" class="btn btn-outline-primary stretched-link">Katso resepti</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <img src="resepti6.jpg" class="card-img-top" alt="Resepti6">
+                <div class="card-body">
+                    <h5 class="card-title">Reseptin nimi 6</h5>
+                    <p class="card-text">Tässä on reseptin 6 lyhyt kuvaus.</p>
+                    <a href="#" class="btn btn-outline-primary stretched-link">Katso resepti</a>
+                </div>
+            </div>
+        </div>
+    </div><br>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <img src="resepti7.jpg" class="card-img-top" alt="Resepti7">
+                <div class="card-body">
+                    <h5 class="card-title">Reseptin nimi 7</h5>
+                    <p class="card-text">Tässä on reseptin 7 lyhyt kuvaus.</p>
+                    <a href="#" class="btn btn-outline-primary stretched-link">Katso resepti</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
