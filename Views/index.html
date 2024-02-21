@@ -34,7 +34,7 @@
 			<a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
 		  </li>
           <li class="nav-item">
-            <a class="nav-link font-weight-bold" href="#">Rekisteröidy</a>
+            <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#signupModal">Rekisteröidy</a>
           </li>
         </ul>
       </div>
@@ -55,6 +55,22 @@
 <script>
   $(document).ready(function(){
     $("#loginModalContainer").load("login-modal.html");
+  });
+</script>
+
+
+<!-- Rekisteröintimodaalin lataaminen tapahtuu tarvittaessa -->
+<div id="signupModalContainer"></div>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script>
+  if (typeof jQuery === 'undefined') {
+    document.write('<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"><\/script>');
+  }
+</script>
+<script>
+  $(document).ready(function(){
+    $("#signupModalContainer").load("signup-modal.html");
   });
 </script>
 
