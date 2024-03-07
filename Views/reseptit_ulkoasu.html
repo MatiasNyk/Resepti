@@ -9,31 +9,72 @@
 </head>
 
 <body>
-<header>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
-        <div class="container">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+          <div class="container">
             <a class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
+              <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ml-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Etusivu</a>
-                    </li>
-                    <li class="nav-item active">
-                        <a class="nav-link" href="#">Reseptit <span class="sr-only">(current)</span></a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link font-weight-bold" href="#">Rekisteröidy</a>
-                    </li>
-                </ul>
+              <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="index.html">Etusivu</a>
+                </li>
+                <li class="nav-item active">
+                  <a class="nav-link" href="reseptit_ulkoasu.html">Reseptit <span class="sr-only">(current)</span></a>
+                </li>
+                <li class="nav-item" id="omaProfiiliLink">
+                  <a class="nav-link" href="user-profile.html">Oma profiili</a>
+                </li>
+                <!-- Kommentoi "Suosikit" osio toistaiseksi ulos
+                <li class="nav-item">
+                  <a class="nav-link" href="#">Suosikit</a>
+                </li>
+                -->
+                <li class="nav-item">
+                  <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#signupModal">Rekisteröidy</a>
+                </li>
+              </ul>
             </div>
-        </div>
-</header>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Lisätty kirjautumismodaaliin viittaava tiedosto -->
+<!-- Modaalin lataaminen tapahtuu tarvittaessa -->
+<div id="loginModalContainer"></div>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script>
+  if (typeof jQuery === 'undefined') {
+    document.write('<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"><\/script>');
+  }
+</script>
+<script>
+  $(document).ready(function(){
+    $("#loginModalContainer").load("login-modal.html");
+  });
+</script>
+
+
+<!-- Rekisteröintimodaalin lataaminen tapahtuu tarvittaessa -->
+<div id="signupModalContainer"></div>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script>
+  if (typeof jQuery === 'undefined') {
+    document.write('<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"><\/script>');
+  }
+</script>
+<script>
+  $(document).ready(function(){
+    $("#signupModalContainer").load("signup-modal.html");
+  });
+</script>
 
 <div class="container mt-4">
     <p class="lead mt-4">Selaa herkullisia reseptejä ja löydä uusia makuelämyksiä.</p>
@@ -129,6 +170,11 @@
         </div>
     </div>
 </div>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
 
 </body>
 </html>
