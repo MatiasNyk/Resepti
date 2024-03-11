@@ -89,6 +89,16 @@
 		  
 			<!-- Uuden reseptin lisäyslomake (oletuksena piilossa) -->
 			<form id="reseptiLomake" class="mt-3" style="display: none;">
+
+				<h3 class="mb-2">Uuden reseptin lisäys</h3>
+				<p>Täytä huolellisesti kaikki kentät ja lisää kuva annoksesta.</p>
+
+				<!-- Reseptin nimi -->
+				<div class="form-group">
+					<label for="reseptinNimi">Reseptin nimi</label>
+					<input type="text" class="form-control" id="reseptinNimi" placeholder="Lisää reseptin nimi">
+				  </div>
+
 			  <!-- Ainesosat -->
 			  <div class="form-group">
 				<label for="ainesosat">Ainesosat</label>
@@ -133,28 +143,30 @@
 		}
 	  
 		// Lisää reseptin
-		function lisaaResepti() {
-		  // Tarkista, ovatko kaikki kentät täytetty
-		  var ainesosat = document.getElementById('ainesosat').value;
-		  var valmistuskuvaus = document.getElementById('valmistuskuvaus').value;
-		  var avainsanat = document.getElementById('avainsanat').value;
-	  
-		  if (!ainesosat || !valmistuskuvaus || !avainsanat) {
-			// Jos jokin kenttä on tyhjä, ilmoita käyttäjälle
-			alert("Täytä puuttuvat tiedot.");
-		  } else {
-			// Tee jotain reseptin lisäämiseen, esimerkiksi lähetä palvelimelle
-			// Voit lisätä tässä myös koodin kuvan käsittelyyn, esim. lataamiseen palvelimelle
-			// ja sen jälkeen lisätä kuvan tiedostonimen reseptiin.
-			
-			// Tyhjennä kentät ja piilota lomake
-			document.getElementById('ainesosat').value = '';
-			document.getElementById('valmistuskuvaus').value = '';
-			document.getElementById('avainsanat').value = '';
-			document.getElementById('kuva').value = ''; // Tyhjennä myös tiedostokenttä
-			document.getElementById('reseptiLomake').style.display = 'none';
-		  }
-		}
+  function lisaaResepti() {
+    // Tarkista, ovatko kaikki kentät täytetty
+    var reseptinNimi = document.getElementById('reseptinNimi').value;
+    var ainesosat = document.getElementById('ainesosat').value;
+    var valmistuskuvaus = document.getElementById('valmistuskuvaus').value;
+    var avainsanat = document.getElementById('avainsanat').value;
+
+    if (!reseptinNimi || !ainesosat || !valmistuskuvaus || !avainsanat) {
+      // Jos jokin kenttä on tyhjä, ilmoita käyttäjälle
+      alert("Täytä puuttuvat tiedot.");
+    } else {
+      // Tee jotain reseptin lisäämiseen, esimerkiksi lähetä palvelimelle
+      // Voit lisätä tässä myös koodin kuvan käsittelyyn, esim. lataamiseen palvelimelle
+      // ja sen jälkeen lisätä kuvan tiedostonimen reseptiin.
+
+      // Tyhjennä kentät ja piilota lomake
+      document.getElementById('reseptinNimi').value = '';
+      document.getElementById('ainesosat').value = '';
+      document.getElementById('valmistuskuvaus').value = '';
+      document.getElementById('avainsanat').value = '';
+      document.getElementById('kuva').value = ''; // Tyhjennä myös tiedostokenttä
+      document.getElementById('reseptiLomake').style.display = 'none';
+    }
+  }
 	  
 		// Peruuttaa reseptin lisäyksen ja piilottaa lomakkeen
 		function peruuta() {
