@@ -20,6 +20,19 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../Views', '/index.html'));
 })
 
+app.get('/index.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../Views', '/index.html'));
+})
+
+app.get('/reseptit_ulkoasu.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../Views', '/reseptit_ulkoasu.html'));
+})
+
+app.get('/user-profile.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../Views', '/user-profile.html'));
+})
+//app.get('/signup-modal')
+
 app.listen(PORT, () => {
     console.log(`Listening on port ${PORT}`)
 })

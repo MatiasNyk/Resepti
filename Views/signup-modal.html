@@ -9,22 +9,24 @@
 		  </button>
 		</div>
 		<div class="modal-body">
-		  <form>
+		  <form id="signupForm">
 			<div class="form-group">
 			  <label for="signupEmail">Sähköpostiosoite</label>
-			  <input type="text" class="form-control" id="signupEmail" placeholder="Syötä sähköpostiosoite">
+			  <input type="email" class="form-control" id="signupEmail" placeholder="Syötä sähköpostiosoite" required>
+              <div class="invalid-feedback">Syötä sähköposti oikeassa muodossa.</div>
 			</div>
             <div class="form-group">
                 <label for="signupName">Etunimi ja Sukunimi</label>
-                <input type="text" class="form-control" id="signupName" placeholder="Syötä etunimi ja sukunimi">
+                <input type="text" class="form-control" id="signupName" placeholder="Syötä etunimi ja sukunimi" required>
+				<div class="invalid-feedback">Syötä etu- ja sukunimesi.</div>
               </div>
             <div class="form-group">
                 <label for="signupUsername">Nimimerkki</label>
-                <input type="text" class="form-control" id="signupUsername" placeholder="Syötä nimimerkki">
+                <input type="text" class="form-control" id="signupUsername" placeholder="Syötä nimimerkki" required>
               </div>
 			<div class="form-group">
 			  <label for="signupPassword">Salasana</label>
-			  <input type="password" class="form-control" id="signupPassword" placeholder="Syötä salasana">
+			  <input type="password" class="form-control" id="signupPassword" placeholder="Syötä salasana" required>
 			</div>
 			<button type="button" class="btn btn-secondary" data-dismiss="modal">Peruuta</button>
 			<button type="submit" class="btn btn-primary">Rekisteröidy</button>
@@ -34,4 +36,40 @@
 	</div>
   </div>
 
+<!-- Tarkistaa, että kentät ovat täytetty oikein-->
+<script>
+	$(document).ready(function(){
+		$(document).on('submit', '#signupForm', function(event){
+			var nameInput = $('#signupName').val();
+			var emailInput = $('#signupEmail').val();
+			if(!isValidName(nameInput) || !isValidEmail(emailInput)) {
+				if(!isValidEmail(emailInput)) {
+					$('#signupEmail').addClass('is-invalid');
+				} else {
+					$('#signupEmail').removeClass('is-invalid');
+				}
+				if(!isValidName(nameInput)) {
+					$('#signupName').addClass('is-invalid');
+				} else {
+					$('#signupName').removeClass('is-invalid');
+				}
+			event.preventDefault();	
+			} else {
+				$('#signupEmail').removeClass('is-invalid');
+				$('#signupName').removeClass('is-invalid');
+			}
+			
+		});
+		// Tarkistaa onko sähköposti oikeassa muodossa
+		function isValidEmail(email) {
+			var emailRegex = /\S+@\S+\.\S+/;
+			return emailRegex.test(email);
+		}
+		// Tarkistaa, että nimi on kahdessa osassa (etu- ja sukunimi). Aateliset älköön vaivautuko: Etu von Suku ei kelpaa
+		function isValidName(name) {
+			var nameParts = name.split(' ');
+			return nameParts.length === 2 && nameParts[0].trim() !== '' && nameParts[1].trim() !== '';
+		}
+	});
+</script>
   
