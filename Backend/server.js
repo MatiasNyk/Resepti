@@ -31,8 +31,14 @@ app.get('/reseptit_ulkoasu.html', (req, res) => {
 app.get('/user-profile.html', (req, res) => {
     res.sendFile(path.join(__dirname, '../Views', '/user-profile.html'));
 })
-//app.get('/signup-modal')
 
+app.get('/signup-modal.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../Views', '/signup-modal.html'));
+})
+
+app.get('/login-modal.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../Views', '/login-modal.html'));
+})
 app.listen(PORT, () => {
     console.log(`Listening on port ${PORT}`)
 })
