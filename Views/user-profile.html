@@ -31,9 +31,6 @@
 					<a class="nav-link" href="#">Suosikit</a>
 				  </li>
 				  -->
-				  <li class="nav-item">
-					<a class="nav-link font-weight-bold" href="#">Kirjaudu ulos</a>
-				 </li>
 				</ul>
 			  </div>
 			</div>
@@ -48,6 +45,7 @@
 		<div class="user-info">
 		  <p><strong>Sähköposti:</strong> user@example.com</p>
 		  <p><strong>Nimimerkki:</strong> Käyttäjä123</p>
+		  <button type="button" class="btn btn-secondary mt-2">Kirjaudu ulos</button>
 		</div>
 	  
 		<!-- Two-column layout for Omat reseptit and Suosikkireseptit -->
@@ -84,6 +82,42 @@
 		  </div>
 	  
 		</div>
+
+		<div class="container mt-3 mb-4">
+			<!-- Nappi avaa uuden reseptin lisäyslomakkeen -->
+			<button type="button" class="btn btn-primary" onclick="naytaLomake()">Uusi resepti</button>
+		  
+			<!-- Uuden reseptin lisäyslomake (oletuksena piilossa) -->
+			<form id="reseptiLomake" class="mt-3" style="display: none;">
+			  <!-- Ainesosat -->
+			  <div class="form-group">
+				<label for="ainesosat">Ainesosat</label>
+				<input type="text" class="form-control" id="ainesosat" placeholder="Lisää ainesosat">
+			  </div>
+		  
+			  <!-- Valmistuskuvaus -->
+			  <div class="form-group">
+				<label for="valmistuskuvaus">Valmistuskuvaus</label>
+				<textarea class="form-control" id="valmistuskuvaus" rows="3" placeholder="Lisää valmistuskuvaus"></textarea>
+			  </div>
+		  
+			  <!-- Avainsanat -->
+			  <div class="form-group">
+				<label for="avainsanat">Avainsanat</label>
+				<input type="text" class="form-control" id="avainsanat" placeholder="Lisää avainsanat">
+			  </div>
+		  
+			  <!-- Kuva ruoasta -->
+			  <div class="form-group">
+				<label for="kuva">Kuva ruoasta</label>
+				<input type="file" class="form-control-file" id="kuva">
+			  </div>
+		  
+			  <!-- Napit Lisää resepti ja Peruuta -->
+			  <button type="button" class="btn btn-success" onclick="lisaaResepti()">Lisää resepti</button>
+			  <button type="button" class="btn btn-secondary" onclick="peruuta()">Peruuta</button>
+			</form>
+		  </div>
 	  </div>
 	  
 	  	  
@@ -91,6 +125,43 @@
 	  <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
 	  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
 	  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+	
+	  <script>
+		// Näyttää lisäyslomakkeen
+		function naytaLomake() {
+		  document.getElementById('reseptiLomake').style.display = 'block';
+		}
 	  
+		// Lisää reseptin
+		function lisaaResepti() {
+		  // Tarkista, ovatko kaikki kentät täytetty
+		  var ainesosat = document.getElementById('ainesosat').value;
+		  var valmistuskuvaus = document.getElementById('valmistuskuvaus').value;
+		  var avainsanat = document.getElementById('avainsanat').value;
+	  
+		  if (!ainesosat || !valmistuskuvaus || !avainsanat) {
+			// Jos jokin kenttä on tyhjä, ilmoita käyttäjälle
+			alert("Täytä puuttuvat tiedot.");
+		  } else {
+			// Tee jotain reseptin lisäämiseen, esimerkiksi lähetä palvelimelle
+			// Voit lisätä tässä myös koodin kuvan käsittelyyn, esim. lataamiseen palvelimelle
+			// ja sen jälkeen lisätä kuvan tiedostonimen reseptiin.
+			
+			// Tyhjennä kentät ja piilota lomake
+			document.getElementById('ainesosat').value = '';
+			document.getElementById('valmistuskuvaus').value = '';
+			document.getElementById('avainsanat').value = '';
+			document.getElementById('kuva').value = ''; // Tyhjennä myös tiedostokenttä
+			document.getElementById('reseptiLomake').style.display = 'none';
+		  }
+		}
+	  
+		// Peruuttaa reseptin lisäyksen ja piilottaa lomakkeen
+		function peruuta() {
+		  document.getElementById('reseptiLomake').style.display = 'none';
+		}
+	  </script>	  
+
+
 	  </body>
 	  </html>
