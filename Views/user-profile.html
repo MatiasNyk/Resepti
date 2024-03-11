@@ -122,7 +122,16 @@
 				<label for="kuva">Kuva ruoasta</label>
 				<input type="file" class="form-control-file" id="kuva">
 			  </div>
-		  
+
+			<!-- Reseptin näkyvyys -->
+			<div class="form-group" style="width:50%">
+				<label for="nakyvyys">Reseptin näkyvyys</label>
+				<select class="form-control" id="nakyvyys">
+					<option value="rekisteroityneille">Näkyvissä vain rekisteröityneille käyttäjille</option>
+					<option value="kaikille">Näkyvissä kaikille</option>
+				</select>
+			</div>
+
 			  <!-- Napit Lisää resepti ja Peruuta -->
 			  <button type="button" class="btn btn-success" onclick="lisaaResepti()">Lisää resepti</button>
 			  <button type="button" class="btn btn-secondary" onclick="peruuta()">Peruuta</button>
@@ -142,13 +151,14 @@
 		  document.getElementById('reseptiLomake').style.display = 'block';
 		}
 	  
-		// Lisää reseptin
-  function lisaaResepti() {
+	// Lisää reseptin
+	function lisaaResepti() {
     // Tarkista, ovatko kaikki kentät täytetty
     var reseptinNimi = document.getElementById('reseptinNimi').value;
     var ainesosat = document.getElementById('ainesosat').value;
     var valmistuskuvaus = document.getElementById('valmistuskuvaus').value;
     var avainsanat = document.getElementById('avainsanat').value;
+    var nakyvyys = document.getElementById('nakyvyys').value;
 
     if (!reseptinNimi || !ainesosat || !valmistuskuvaus || !avainsanat) {
       // Jos jokin kenttä on tyhjä, ilmoita käyttäjälle
@@ -158,11 +168,19 @@
       // Voit lisätä tässä myös koodin kuvan käsittelyyn, esim. lataamiseen palvelimelle
       // ja sen jälkeen lisätä kuvan tiedostonimen reseptiin.
 
+      // Tulosta reseptin tiedot konsoliin (voit muokata tätä tarpeesi mukaan)
+      console.log("Reseptin nimi:", reseptinNimi);
+      console.log("Ainesosat:", ainesosat);
+      console.log("Valmistuskuvaus:", valmistuskuvaus);
+      console.log("Avainsanat:", avainsanat);
+      console.log("Näkyvyys:", nakyvyys);
+
       // Tyhjennä kentät ja piilota lomake
       document.getElementById('reseptinNimi').value = '';
       document.getElementById('ainesosat').value = '';
       document.getElementById('valmistuskuvaus').value = '';
       document.getElementById('avainsanat').value = '';
+      document.getElementById('nakyvyys').value = '';
       document.getElementById('kuva').value = ''; // Tyhjennä myös tiedostokenttä
       document.getElementById('reseptiLomake').style.display = 'none';
     }
