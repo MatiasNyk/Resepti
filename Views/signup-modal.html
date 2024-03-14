@@ -9,24 +9,24 @@
 		  </button>
 		</div>
 		<div class="modal-body">
-		  <form id="signupForm">
+		  <form id="signupForm" action="/register" method="post">
 			<div class="form-group">
 			  <label for="signupEmail">Sähköpostiosoite</label>
-			  <input type="email" class="form-control" id="signupEmail" placeholder="Syötä sähköpostiosoite" required>
+			  <input type="email" class="form-control" id="signupEmail" name="signupEmail" placeholder="Syötä sähköpostiosoite" required>
               <div class="invalid-feedback">Syötä sähköposti oikeassa muodossa.</div>
 			</div>
             <div class="form-group">
                 <label for="signupName">Etunimi ja Sukunimi</label>
-                <input type="text" class="form-control" id="signupName" placeholder="Syötä etunimi ja sukunimi" required>
+                <input type="text" class="form-control" id="signupName" name="signupName" placeholder="Syötä etunimi ja sukunimi" required>
 				<div class="invalid-feedback">Syötä etu- ja sukunimesi.</div>
               </div>
             <div class="form-group">
                 <label for="signupUsername">Nimimerkki</label>
-                <input type="text" class="form-control" id="signupUsername" placeholder="Syötä nimimerkki" required>
+                <input type="text" class="form-control" id="signupUsername" name="signupUsername" placeholder="Syötä nimimerkki" required>
               </div>
 			<div class="form-group">
 			  <label for="signupPassword">Salasana</label>
-			  <input type="password" class="form-control" id="signupPassword" placeholder="Syötä salasana" required>
+			  <input type="password" class="form-control" id="signupPassword" name="signupPassword" placeholder="Syötä salasana" required>
 			</div>
 			<button type="button" class="btn btn-secondary" data-dismiss="modal">Peruuta</button>
 			<button type="submit" class="btn btn-primary">Rekisteröidy</button>
