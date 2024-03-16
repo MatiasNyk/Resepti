@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Reseptinäkymä</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+
+<!-- Header -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <a class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#">Etusivu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="reseptit_ulkoasu.html">Reseptit</a>
+          </li>
+          <li class="nav-item" id="omaProfiiliLink">
+            <a class="nav-link" href="user-profile.html">Oma profiili</a>
+          </li>
+          <!-- Kommentoi "Suosikit" osio toistaiseksi ulos
+          <li class="nav-item">
+            <a class="nav-link" href="#">Suosikit</a>
+          </li>
+          -->
+          <li class="nav-item">
+            <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#signupModal">Rekisteröidy</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Lisätty kirjautumismodaaliin viittaava tiedosto -->
+<!-- Modaalin lataaminen tapahtuu tarvittaessa -->
+<div id="loginModalContainer"></div>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script>
+  if (typeof jQuery === 'undefined') {
+    document.write('<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"><\/script>');
+  }
+</script>
+<script>
+  $(document).ready(function(){
+    $("#loginModalContainer").load("login-modal.html");
+  });
+</script>
+
+
+<!-- Rekisteröintimodaalin lataaminen tapahtuu tarvittaessa -->
+<div id="signupModalContainer"></div>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script>
+  if (typeof jQuery === 'undefined') {
+    document.write('<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"><\/script>');
+  }
+</script>
+<script>
+  $(document).ready(function(){
+    $("#signupModalContainer").load("signup-modal.html");
+  });
+</script>
+
+<!-- Reseptin tiedot -->
+<div class="container mt-4">
+  <!-- Reseptin nimi -->
+  <h2 id="reseptinNimi">Herkullinen Pasta</h2>
+
+   <!-- Kuva reseptistä -->
+   <img src="reseptikuva.jpg" class="img-fluid" alt="Herkullinen Pasta">
+
+   <!-- Tekijä -->
+   <h5 class="mt-4">Tekijä:</h5><p id="tekijaNimimerkki">Nimimerkki</p>
+
+   <!-- Ainesosat -->
+   <h3 class="mt-4">Ainesosat:</h3>
+   <p id="ainesosat">Pasta, tomaattikastike, juusto</p>
+ 
+   <!-- Valmistusohje -->
+   <h3 class="mt-4">Valmistusohje:</h3>
+   <p id="valmistusohje">Kiehauta vesi kattilassa, lisää pasta ja keitä kunnes al dente. Valuta pasta ja sekoita tomaattikastikkeen kanssa. Ripottele päälle juustoraastetta ja nauti!</p>
+ 
+   <!-- Valinnaiset toiminnot (vain rekisteröityneille käyttäjille) -->
+   <div class="mt-4">
+	 <h3>Toiminnot:</h3>
+	 <button type="button" class="btn btn-primary" onclick="muokkaaReseptia()">Muokkaa</button>
+	 <button type="button" class="btn btn-danger" onclick="poistaResepti()">Poista</button>
+	 <button type="button" class="btn btn-success" id="lisaaSuosikkeihin">Lisää suosikkeihin</button>
+   </div>
+
+  <!-- Lisää sähköpostiosoitteen lähettämistä varten -->
+  <div class="mt-4">
+    <h3>Lähetä resepti sähköpostiin:</h3>
+    <input type="email" class="form-control mb-2" style="width:50%" placeholder="Syötä sähköpostiosoite">
+    <button type="button" class="btn btn-info">Lähetä</button>
+  </div>
+
+  <!-- Muokkauslomake (oletuksena piilotettu) -->
+  <div class="mt-4" id="muokkauslomake" style="display: none;">
+    <h3>Muokkaa reseptiä:</h3>
+    <label for="nimiInput">Reseptin nimi:</label>
+    <input type="text" id="nimiInput" class="form-control mb-2" value="Herkullinen Pasta">
+    <label for="ainesosatInput">Ainesosat:</label>
+    <input type="text" id="ainesosatInput" class="form-control mb-2" value="Pasta, tomaattikastike, juusto">
+    <label for="valmistusohjeInput">Valmistusohje:</label>
+    <textarea id="valmistusohjeInput" class="form-control mb-2">Kiehauta vesi kattilassa, lisää pasta ja keitä kunnes al dente. Valuta pasta ja sekoita tomaattikastikkeen kanssa. Ripottele päälle juustoraastetta ja nauti!</textarea>
+    <button type="button" class="btn btn-primary" onclick="tallennaMuutokset()">Tallenna muutokset</button>
+    <button type="button" class="btn btn-secondary" onclick="peruutaMuokkaus()">Peruuta</button>
+  </div>
+</div>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+<script>
+	// Haetaan tekijän nimimerkki tietokannasta ja päivitetään näkymä
+	function haeTekija() {
+    // Tässä voit tehdä AJAX-kutsun tietokantaan
+    // Esimerkiksi:
+    var nimimerkki = "EsimerkkiKäyttäjä";
+    document.getElementById('tekijaNimimerkki').innerText = nimimerkki;
+  }
+
+  // Kutsutaan funktiota sivun latautuessa
+  haeTekija();
+	// Funktio, joka avaa reseptin tiedot muokattaviksi
+	function muokkaaReseptia() {
+	  // Piilotetaan normaali näkymä ja näytetään muokkauslomake
+	  document.getElementById('reseptinNimi').style.display = 'none';
+	  document.getElementById('ainesosat').style.display = 'none';
+	  document.getElementById('valmistusohje').style.display = 'none';
+	  document.getElementById('muokkauslomake').style.display = 'block';
+	}
+
+	// Funktio, joka tallentaa muutokset
+	function tallennaMuutokset() {
+	  var nimi = document.getElementById('nimiInput').value;
+	  var ainesosat = document.getElementById('ainesosatInput').value;
+	  var valmistusohje = document.getElementById('valmistusohjeInput').value;
+
+	  // Tallenna muutokset (esim. AJAX-kutsu palvelimelle)
+
+	  // Piilotetaan muokkauslomake ja näytetään päivitetyt tiedot
+	  document.getElementById('reseptinNimi').innerHTML = nimi;
+	  document.getElementById('ainesosat').innerHTML = ainesosat;
+	  document.getElementById('valmistusohje').innerHTML = valmistusohje;
+	  document.getElementById('muokkauslomake').style.display = 'none';
+	  document.getElementById('reseptinNimi').style.display = 'block';
+	  document.getElementById('ainesosat').style.display = 'block';
+	  document.getElementById('valmistusohje').style.display = 'block';
+	}
+
+	// Funktio, joka peruuttaa muokkaukset
+	function peruutaMuokkaus() {
+	  // Piilotetaan muokkauslomake ja näytetään alkuperäiset tiedot
+	  document.getElementById('muokkauslomake').style.display = 'none';
+	  document.getElementById('reseptinNimi').style.display = 'block';
+	  document.getElementById('ainesosat').style.display = 'block';
+	  document.getElementById('valmistusohje').style.display = 'block';
+	}
+
+	// Funktio, joka poistaa reseptin tiedot tietokannasta
+	function poistaResepti() {
+	  // Tee jotain poistaaksesi reseptin tiedot tietokannasta
+	  alert('Resepti poistettu.');
+	  // Voit tässä lisätä esimerkiksi AJAX-kutsun palvelimelle poistaaksesi reseptin tietokannasta
+	}
+</script>
+
+</body>
+</html>
