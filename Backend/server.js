@@ -3,7 +3,19 @@ const bodyParser = require('body-parser'); // Nykyään ei varmaankaan tarvita e
 const mysql = require('mysql');
 const path = require('path');
 const bcrypt = require('bcrypt');
+const session = require('express-session');
+//ei toimi const userRoutes = require('./routes/user');
 
+const crypto = require('crypto');
+
+// Generate a random string of specified length
+const generateRandomString = (length) => {
+  return crypto.randomBytes(Math.ceil(length / 2))
+    .toString('hex') // Convert to hexadecimal format
+    .slice(0, length); // Trim to desired length
+};
+
+const randomString = generateRandomString(32);
 
 
 const PORT = 3000;
@@ -25,6 +37,15 @@ db.connect(err => {
 
 // Middleware for parsing application/x-www-form-urlencoded
 app.use(bodyParser.urlencoded({ extended: false }));
+
+app.use(session({
+  secret: randomString, // Change this to a long, random string
+  resave: false,
+  saveUninitialized: true
+}));
+
+// Mount the user router
+//ei toimi app.use('/api/user', userRoutes);
 
 //TODO:
 // RESTful routes
@@ -112,7 +133,7 @@ app.post('/login', (req, res) => {
 
     const user = results[0];
 
-    bcrypt.compare(password, user.password, (bcryptErr, bcryptResult) => {
+    bcrypt.compare(password, user.salasana, (bcryptErr, bcryptResult) => {
       if (bcryptErr) {
         return res.status(500).send('Error comparing passwords');
       }
@@ -123,8 +144,23 @@ app.post('/login', (req, res) => {
 
       // Passwords match, user is authenticated
       // You can generate a session/token here
-      res.send('Login successful');
+      // Store user data in session
+      console.log(results[0].idKäyttäjä);
+      console.log(results[0].nimimerkki);
+      req.session.user = { id: results[0].idKäyttäjä, username: results[0].nimimerkki };
+      res.redirect('/');
     });
+  });
+});
+
+// Logout route
+app.post('/logout', (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      console.error('Error logging out:', err);
+      return res.status(500).send('Error logging out');
+    }
+    res.redirect('/');
   });
 });
 

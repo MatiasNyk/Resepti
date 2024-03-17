@@ -43,9 +43,11 @@
 	  
 		<!-- User information -->
 		<div class="user-info">
-		  <p><strong>Sähköposti:</strong> user@example.com</p>
-		  <p><strong>Nimimerkki:</strong> Käyttäjä123</p>
-		  <button type="button" class="btn btn-secondary mt-2">Kirjaudu ulos</button>
+			<form id="logout" action="/logout" method="post">
+				<p><strong>Sähköposti:</strong> user@example.com</p>
+		  		<p><strong>Nimimerkki:</strong> Käyttäjä123</p>
+		  		<button type="submit" class="btn btn-secondary mt-2">Kirjaudu ulos</button>
+			</form>
 		</div>
 	  
 		<!-- Two-column layout for Omat reseptit and Suosikkireseptit -->

@@ -1,7 +1,7 @@
 const mysql = require('mysql');
 
 // Luo yhteys
-const connection = mysql.createConnection({
+const db = mysql.createConnection({
     host: 'localhost',
     user: 'sqluser',
     password: 'password',
@@ -9,20 +9,22 @@ const connection = mysql.createConnection({
 });
 
 // Testaa yhteyttä
-connection.connect((err) => {
+db.connect((err) => {
     if (err) {
         console.error('Virhe yhdistettäessä tietokantaan: ' + err.stack);
         return;
     }
 
-    console.log('Yhdistetty tietokantaan ID: ' + connection.threadId);
+    console.log('Yhdistetty tietokantaan ID: ' + db.threadId);
 });
+
+module.exports = db;
 
 // Suorita kyselyjä tietokantaan
-connection.query('Select * from Käyttäjä;', (error, results, fields) => {
+/*db.query('Select * from Käyttäjä;', (error, results, fields) => {
     if (error) throw error;
     console.log('Tietokannasta saadut tulokset:', results);
-});
+});*/
 
 // Sulje yhteys
-connection.end();
+// db.end();
