@@ -81,18 +81,40 @@
   <h2 id="reseptinNimi">Herkullinen Pasta</h2>
 
    <!-- Kuva reseptistä -->
-   <img src="reseptikuva.jpg" class="img-fluid" alt="Herkullinen Pasta">
+   <div class="row justify-content-center mb-4">
+		<div class="col-md-6">
+			<img src="reseptikuva.jpg" class="img-fluid" alt="Herkullinen Pasta">
+		</div>
+   </div>
 
    <!-- Tekijä -->
-   <h5 class="mt-4">Tekijä:</h5><p id="tekijaNimimerkki">Nimimerkki</p>
+   <div class="row mt-4">
+		<div class="col-md-6">
+			<h6>Tekijä:</h6>
+			<p id="tekijaNimimerkki">Nimimerkki</p>
+		</div>
+   </div>
 
-   <!-- Ainesosat -->
-   <h3 class="mt-4">Ainesosat:</h3>
-   <p id="ainesosat">Pasta, tomaattikastike, juusto</p>
- 
-   <!-- Valmistusohje -->
-   <h3 class="mt-4">Valmistusohje:</h3>
-   <p id="valmistusohje">Kiehauta vesi kattilassa, lisää pasta ja keitä kunnes al dente. Valuta pasta ja sekoita tomaattikastikkeen kanssa. Ripottele päälle juustoraastetta ja nauti!</p>
+   <!-- Ainesosat ja valmistusohje -->
+   <div class="row">
+		<div class="col-md-6">
+			<h3 class="mt-4">Ainesosat:</h3>
+			<ul id="ainesosat">
+				<li>Pasta</li>
+				<li>Tomaattikastike</li>
+				<li>Juusto</li>
+			</ul>
+		</div>
+		<div class="col-md-6">
+			<h3 class="mt-4">Valmistusohje:</h3>
+			<ol id="valmistusohje">
+				<li>Kiehauta vesi kattilassa.</li>
+				<li>Lisää pasta ja keitä kunnes al dente.</li>
+				<li>Valuta pasta ja sekoita tomaattikastikkeen kanssa.</li>
+				<li>Ripottele päälle juustoraastetta ja nauti!</li>
+			</ol>
+		</div>
+   </div>
  
    <!-- Valinnaiset toiminnot (vain rekisteröityneille käyttäjille) -->
    <div class="mt-4">
