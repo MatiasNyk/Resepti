@@ -82,10 +82,12 @@ app.get('/login-modal.html', (req, res) => {
 
 // Route for user registration
 app.post('/register', (req, res) => {
-    const { signupEmail, signupName, signupUsername, signupPassword } = req.body;
+    const { signupEmail, signupName, signupUsername, signupPassword, isAdmin } = req.body;
+    const isAdminBoolean = isAdmin === 'on';
+    const isAdminFinal = isAdmin === null ? false : isAdminBoolean;
     const SELECT_USER_QUERY = 'SELECT * FROM mydb.Käyttäjä WHERE nimimerkki = ?';
-    const INSERT_USER_QUERY = 'INSERT INTO mydb.Käyttäjä (nimi, nimimerkki, salasana, Sähköposti_sähköposti) VALUES (?, ?, ?, ?)';
-    
+    const INSERT_USER_QUERY = 'INSERT INTO mydb.Käyttäjä (nimi, nimimerkki, salasana, Sähköposti_sähköposti, isAdmin) VALUES (?, ?, ?, ?, ?)';
+    console.log(isAdmin);
     // Check if the username already exists
     db.query(SELECT_USER_QUERY, [signupUsername], (err, results) => {
       if (err) {
@@ -103,8 +105,9 @@ app.post('/register', (req, res) => {
         }
         
         // Insert the new user into the database
-        db.query(INSERT_USER_QUERY, [signupName, signupUsername, hashedPassword, signupEmail], (insertErr) => {
+        db.query(INSERT_USER_QUERY, [signupName, signupUsername, hashedPassword, signupEmail, isAdminFinal], (insertErr) => {
           if (insertErr) {
+            console.error('Error registering user:', insertErr);
             return res.status(500).send('Error registering user');
           }
   
@@ -145,7 +148,8 @@ app.post('/login', (req, res) => {
       // Store user data in session
       console.log(results[0].idKäyttäjä);
       console.log(results[0].nimimerkki);
-      req.session.user = { id: results[0].idKäyttäjä, username: results[0].nimimerkki };
+      //req.session.user = { id: results[0].idKäyttäjä, username: results[0].nimimerkki };
+      req.session.userId = results[0].idKäyttäjä;
       res.redirect('/');
     });
   });
@@ -158,6 +162,28 @@ app.post('/logout', (req, res) => {
       console.error('Error logging out:', err);
       return res.status(500).send('Error logging out');
     }
+    res.redirect('/');
+  });
+});
+
+app.post('/delete-account', (req, res) => {
+  // Perform authentication to verify the user's identity (e.g., check session or token)
+  if (!req.session.userId) {
+    return res.status(401).send('Unauthorized');
+  }
+
+  // Delete the user's account from the database
+  const userId = req.session.userId;
+  const DELETE_USER_QUERY = 'DELETE FROM mydb.Käyttäjä WHERE idKäyttäjä = ?';
+
+  db.query(DELETE_USER_QUERY, [userId], (err, result) => {
+    if (err) {
+      console.error('Error deleting user:', err);
+      return res.status(500).send('Error deleting user');
+    }
+    // Destroy the user's session or logout the user
+    req.session.destroy();
+    // Redirect the user to a confirmation page or display a success message
     res.redirect('/');
   });
 });
