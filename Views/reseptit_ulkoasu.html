@@ -12,7 +12,7 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-light bg-light">
           <div class="container">
-            <a class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
+            <a id="otsikko" class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
               <span class="navbar-toggler-icon"></span>
             </button>
@@ -24,23 +24,21 @@
                 <li class="nav-item active">
                   <a class="nav-link" href="reseptit_ulkoasu.html">Reseptit <span class="sr-only">(current)</span></a>
                 </li>
-                <li class="nav-item" id="omaProfiiliLink">
+                <li class="nav-item" id="omaProfiiliLink" style="display: none;">
                   <a class="nav-link" href="user-profile.html">Oma profiili</a>
                 </li>
-                <li class="nav-item" id="omaProfiiliLink" style="display: none;">
-                    <a class="nav-link" href="user-profile.html">Oma profiili</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#signupModal">Rekisteröidy</a>
-                  </li>
-                </ul>
-              </div>
+                <li class="nav-item">
+                  <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#signupModal">Rekisteröidy</a>
+                </li>
+              </ul>
             </div>
-          </nav>
-      </header>
+          </div>
+        </nav>
+      
+      </header>  
 
       <!-- Lisätty kirjautumismodaaliin viittaava tiedosto -->
 <!-- Modaalin lataaminen tapahtuu tarvittaessa -->
@@ -76,7 +74,7 @@
 
 <div class="container mt-4">
     <p class="lead mt-4">Selaa herkullisia reseptejä ja löydä uusia makuelämyksiä.</p>
-    <p class="lead mt-4">Jos haluat nähdä kaikki reseptit, kirjaudu sisään tai rekisteröidy käyttäjäksi.</p>
+    <p id="teksti" class="lead mt-4">Jos haluat nähdä kaikki reseptit, kirjaudu sisään tai rekisteröidy käyttäjäksi.</p>
 </div>
 
 <!-- Hakupalkki resepteille -->
@@ -174,27 +172,42 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
 
+
 <script>
-    // Tarkistetaan, onko käyttäjä kirjautunut sisään
-    var userLoggedIn = false; // Oletetaan oletuksena, että käyttäjä ei ole kirjautunut sisään
-  
-    if (userLoggedIn) {
-      // Jos käyttäjä on kirjautunut sisään, piilotetaan kirjautumis- ja rekisteröitymislinkit
-      document.querySelectorAll('.font-weight-bold').forEach(function(link) {
-        link.style.display = 'none';
+    // Tarkistetaan käyttäjän kirjautumisen tila palvelimelta
+    function tarkistaKirjautuminen() {
+    fetch('/tarkista-kirjautuminen')
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.json();
+      })
+      .then(data => {
+        // console.log('Vastaus: ', data); // Debuggausta varten
+        if (data.kirjautunut) {
+            document.getElementById('teksti').style.display = 'none';
+            document.querySelectorAll('.font-weight-bold').forEach(link => {
+            link.style.display = 'none';
+          });
+          // Näytä otsikko
+          document.getElementById('otsikko').style.display = 'inline-block';
+          document.getElementById('omaProfiiliLink').style.display = 'block';
+        } else {
+          document.querySelectorAll('.font-weight-bold').forEach(link => {
+            link.style.display = 'inline-block';
+          });
+          document.getElementById('omaProfiiliLink').style.display = 'none';
+        }
+      })
+      .catch(error => {
+        console.error('Virhe kirjautumisen tarkistamisessa:', error);
       });
+  }
   
-      // Näytetään "Oma profiili" -linkki
-      document.getElementById('omaProfiiliLink').style.display = 'block';
-    } else {
-      // Jos käyttäjä ei ole kirjautunut sisään, näytetään kirjautumis- ja rekisteröitymislinkit
-      document.querySelectorAll('.font-weight-bold').forEach(function(link) {
-        link.style.display = 'inline-block'; // Voit asettaa tähän haluamasi näkyvyyden tyylin
-      });
-  
-      // Piilotetaan "Oma profiili" -linkki
-      document.getElementById('omaProfiiliLink').style.display = 'none';
-    }
+  window.onload = function() {
+    tarkistaKirjautuminen();
+  };
   </script>
 
 </body>

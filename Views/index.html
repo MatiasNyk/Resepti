@@ -13,7 +13,7 @@
 <header>
   <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="container">
-      <a class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
+      <a id="otsikko" class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -156,26 +156,39 @@
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
 
 <script>
-  // Tarkistetaan, onko käyttäjä kirjautunut sisään
-  var userLoggedIn = false; // Oletetaan oletuksena, että käyttäjä ei ole kirjautunut sisään
-
-  if (userLoggedIn) {
-    // Jos käyttäjä on kirjautunut sisään, piilotetaan kirjautumis- ja rekisteröitymislinkit
-    document.querySelectorAll('.font-weight-bold').forEach(function(link) {
-      link.style.display = 'none';
+  // Tarkistetaan käyttäjän kirjautumisen tila palvelimelta
+  function tarkistaKirjautuminen() {
+  fetch('/tarkista-kirjautuminen')
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      return response.json();
+    })
+    .then(data => {
+      // console.log('Vastaus: ', data); // Debuggausta varten
+      if (data.kirjautunut) {
+        document.querySelectorAll('.font-weight-bold').forEach(link => {
+          link.style.display = 'none';
+        });
+        // Näytä otsikko
+        document.getElementById('otsikko').style.display = 'inline-block';
+        document.getElementById('omaProfiiliLink').style.display = 'block';
+      } else {
+        document.querySelectorAll('.font-weight-bold').forEach(link => {
+          link.style.display = 'inline-block';
+        });
+        document.getElementById('omaProfiiliLink').style.display = 'none';
+      }
+    })
+    .catch(error => {
+      console.error('Virhe kirjautumisen tarkistamisessa:', error);
     });
+}
 
-    // Näytetään "Oma profiili" -linkki
-    document.getElementById('omaProfiiliLink').style.display = 'block';
-  } else {
-    // Jos käyttäjä ei ole kirjautunut sisään, näytetään kirjautumis- ja rekisteröitymislinkit
-    document.querySelectorAll('.font-weight-bold').forEach(function(link) {
-      link.style.display = 'inline-block'; // Voit asettaa tähän haluamasi näkyvyyden tyylin
-    });
-
-    // Piilotetaan "Oma profiili" -linkki
-    document.getElementById('omaProfiiliLink').style.display = 'none';
-  }
+window.onload = function() {
+  tarkistaKirjautuminen();
+};
 </script>
 
 </body>
