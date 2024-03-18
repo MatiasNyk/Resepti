@@ -86,12 +86,48 @@
 <!-- Hakupalkki resepteille -->
 <div class="container mt-3 mb-3">
 	<form class="form-inline">
-	  <input class="form-control mr-sm-2" type="search" placeholder="Etsi reseptejä" aria-label="Search">
+	  <input id="searchInput" class="form-control mr-sm-2" type="search" placeholder="Etsi reseptejä" aria-label="Search">
 	  <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Hae</button>
+    <ul id="searchResults" class="list-group"></ul>
 	</form>
   </div>
 
 <br>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+
+  searchInput.addEventListener('input', function() {
+      const query = this.value.trim();
+      if (query.length > 0) {
+          fetch(`/search?q=${query}`)
+              .then(response => response.json())
+              .then(data => {
+                  displayResults(data);
+              })
+              .catch(error => {
+                  console.error('Error fetching search results:', error);
+              });
+      } else {
+          searchResults.innerHTML = '';
+      }
+  });
+
+  function displayResults(results) {
+      searchResults.innerHTML = '';
+      if (results.length === 0) {
+          searchResults.innerHTML = '<li class="list-group-item">No results found</li>';
+      } else {
+          results.forEach(result => {
+              const li = document.createElement('li');
+              li.textContent = result.nimi; // assuming the result has a 'nimi' property
+              li.classList.add('list-group-item');
+              searchResults.appendChild(li);
+          });
+      }
+  }
+</script>
 
 <!-- Reseptit (esimerkkidataa), pitää hakea tietokannasta tiedot -->
 <div class="container">

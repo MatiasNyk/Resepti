@@ -47,8 +47,6 @@ app.use(session({
 // Mount the user router
 //ei toimi app.use('/api/user', userRoutes);
 
-//TODO:
-// RESTful routes
 
 /* // Ohjaa määrittelemättömiltä sivuilta etusivulle. Toimii tuplana '/':n kanssa, eli ei toimi.
 app.get('*', (req, res) => {
@@ -164,21 +162,28 @@ app.post('/logout', (req, res) => {
   });
 });
 
+// Search route and handling
+app.get('/search', (req, res) => {
+  const query = req.query.q;
+  if (!query) {
+    res.status(400).json({ error: 'Missing search query' });
+    return;
+  }
+
+  const sql = `SELECT * FROM Resepti WHERE nimi LIKE '%${query}%'`; // Assuming you have a 'nimi' column
+  connection.query(sql, (err, results) => {
+    if (err) {
+      console.error('Error executing SQL query:', err);
+      res.status(500).json({ error: 'Internal server error' });
+      return;
+    }
+    res.json(results);
+  });
+});
+
 app.listen(PORT, () => {
     console.log(`Listening on port ${PORT}`)
 })
 
 
-/* // ChatGPT:n esimerkki
-const connection = mysql.createConnection({
-    host: 'localhost',
-    user: 'your_mysql_username',
-    password: 'your_mysql_password',
-    database: 'your_database_name'
-});
 
-connection.connect(err => {
-    if (err) throw err;
-    console.log('Connected to MySQL database');
-});
-*/
