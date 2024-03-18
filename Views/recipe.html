@@ -96,10 +96,9 @@
  
    <!-- Valinnaiset toiminnot (vain rekisteröityneille käyttäjille) -->
    <div class="mt-4">
-	 <h3>Toiminnot:</h3>
-	 <button type="button" class="btn btn-primary" onclick="muokkaaReseptia()">Muokkaa</button>
-	 <button type="button" class="btn btn-danger" onclick="poistaResepti()">Poista</button>
-	 <button type="button" class="btn btn-success" id="lisaaSuosikkeihin">Lisää suosikkeihin</button>
+	 <button type="button" class="btn btn-primary" style="display: none;" onclick="muokkaaReseptia()">Muokkaa</button>
+	 <button type="button" class="btn btn-danger" style="display: none;" onclick="poistaResepti()">Poista</button>
+	 <button type="button" class="btn btn-success mt-1" style="display: none;" id="lisaaSuosikkeihin">Lisää suosikkeihin</button>
    </div>
 
   <!-- Lisää sähköpostiosoitteen lähettämistä varten -->
@@ -142,6 +141,7 @@
 	  .then(data => {
 		// console.log('Vastaus: ', data); // Debuggausta varten
 		if (data.kirjautunut) {
+			document.getElementById('lisaaSuosikkeihin').style.display = 'block';
 		  document.querySelectorAll('.font-weight-bold').forEach(link => {
 			link.style.display = 'none';
 		  // Näytä otsikko

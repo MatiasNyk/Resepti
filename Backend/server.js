@@ -77,7 +77,9 @@ app.get('/login-modal.html', (req, res) => {
     res.sendFile(path.join(__dirname, '../Views', '/login-modal.html'));
 })
 
-
+app.get('/recipe.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../Views', '/recipe.html'));
+});
 
 
 // Route for user registration
