@@ -10,6 +10,7 @@
 <body>
 
 <!-- Header -->
+<header>
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="container">
       <a class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
@@ -25,23 +26,22 @@
             <a class="nav-link" href="reseptit_ulkoasu.html">Reseptit</a>
           </li>
           <li class="nav-item" id="omaProfiiliLink">
-            <a class="nav-link" href="user-profile.html">Oma profiili</a>
-          </li>
-          <!-- Kommentoi "Suosikit" osio toistaiseksi ulos
-          <li class="nav-item">
-            <a class="nav-link" href="#">Suosikit</a>
-          </li>
-          -->
-          <li class="nav-item">
-            <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#signupModal">Rekisteröidy</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+			<a class="nav-link" href="user-profile.html">Oma profiili</a>
+		  </li>
+		  <li class="nav-item" id="omaProfiiliLink" style="display: none;">
+			  <a class="nav-link" href="user-profile.html">Oma profiili</a>
+			</li>
+			<li class="nav-item">
+			  <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
+			</li>
+			<li class="nav-item">
+			  <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#signupModal">Rekisteröidy</a>
+			</li>
+		  </ul>
+		</div>
+	  </div>
+	</nav>
+</header>
 
   <!-- Lisätty kirjautumismodaaliin viittaava tiedosto -->
 <!-- Modaalin lataaminen tapahtuu tarvittaessa -->
@@ -127,6 +127,29 @@
 <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+<script>
+	// Tarkistetaan, onko käyttäjä kirjautunut sisään
+	var userLoggedIn = false; // Oletetaan oletuksena, että käyttäjä ei ole kirjautunut sisään
+  
+	if (userLoggedIn) {
+	  // Jos käyttäjä on kirjautunut sisään, piilotetaan kirjautumis- ja rekisteröitymislinkit
+	  document.querySelectorAll('.font-weight-bold').forEach(function(link) {
+		link.style.display = 'none';
+	  });
+  
+	  // Näytetään "Oma profiili" -linkki
+	  document.getElementById('omaProfiiliLink').style.display = 'block';
+	} else {
+	  // Jos käyttäjä ei ole kirjautunut sisään, näytetään kirjautumis- ja rekisteröitymislinkit
+	  document.querySelectorAll('.font-weight-bold').forEach(function(link) {
+		link.style.display = 'inline-block'; // Voit asettaa tähän haluamasi näkyvyyden tyylin
+	  });
+  
+	  // Piilotetaan "Oma profiili" -linkki
+	  document.getElementById('omaProfiiliLink').style.display = 'none';
+	}
+  </script>
 
 <script>
 	// Haetaan tekijän nimimerkki tietokannasta ja päivitetään näkymä

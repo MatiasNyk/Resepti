@@ -155,6 +155,17 @@ app.post('/login', (req, res) => {
   });
 });
 
+// Tarkistaa onko käyttäjä kirjautunut sisälle
+app.get('/tarkista-kirjautuminen', (req, res) => {
+  if (req.session && req.session.userId) {
+    // Jos käyttäjän istuntotietoihin on tallennettu käyttäjäID, käyttäjä on kirjautunut sisään
+    res.status(200).json({ kirjautunut: true });
+  } else {
+    // Muussa tapauksessa käyttäjä ei ole kirjautunut sisään
+    res.status(200).json({ kirjautunut: false });
+  }
+});
+
 // Logout route
 app.post('/logout', (req, res) => {
   req.session.destroy((err) => {
