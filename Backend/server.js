@@ -152,6 +152,7 @@ app.post('/login', (req, res) => {
       console.log(results[0].nimimerkki);
       //req.session.user = { id: results[0].idKäyttäjä, username: results[0].nimimerkki };
       req.session.userId = results[0].idKäyttäjä;
+      req.session.userEmail = results[0].Sähköposti_sähköposti;
       res.redirect('/');
     });
   });
@@ -201,6 +202,20 @@ app.post('/delete-account', (req, res) => {
   });
 });
 
+app.post('/uusiResepti', (req, res) => {
+  const { nimi, ainesosat, valmistuskuvaus, avainsanat } = req.body;
+  const INSERT_RECIPE_QUERY = 'INSERT INTO mydb.Resepti (nimi, ainesosat, valmistuskuvaus, avainsanat, Käyttäjä_idKäyttäjä, Käyttäjä_Sähköposti_sähköposti) VALUES (?, ?, ?, ?, ?, ?)';
+  const userId = req.session.userId;
+  const userEmail = req.session.userEmail;
+  db.query(INSERT_RECIPE_QUERY, [nimi, ainesosat, valmistuskuvaus, avainsanat, userId, userEmail], (err, result) => {
+    if (err) {
+      console.error('Error creating recipe:', err);
+      return res.status(500).send('Error creating recipe');
+    }
+    res.status(201).send('Recipe created successfully');
+  });
+});
+
 // Search route and handling
 app.get('/search', (req, res) => {
   const query = req.query.q;
@@ -220,9 +235,7 @@ app.get('/search', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-    console.log(`Listening on port ${PORT}`)
-})
+
 
 // Reseptin lisääminen tietokantaan
 /*
@@ -257,5 +270,6 @@ app.get('/resepti', (req, res) => {
   })
 })
 
-
-
+app.listen(PORT, () => {
+    console.log(`Listening on port ${PORT}`)
+})
