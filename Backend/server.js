@@ -3,6 +3,7 @@ const bodyParser = require('body-parser'); // Nykyään ei varmaankaan tarvita e
 const mysql = require('mysql');
 const path = require('path');
 const bcrypt = require('bcrypt');
+const multer = require('multer');
 const session = require('express-session');
 //ei toimi const userRoutes = require('./routes/user');
 
@@ -202,12 +203,30 @@ app.post('/delete-account', (req, res) => {
   });
 });
 
-app.post('/uusiResepti', (req, res) => {
+// Set up multer middleware
+const upload = multer({
+  dest: 'uploads/', // Destination directory for uploaded files
+  limits: {
+    fileSize: 1024 * 1024 * 5 // 5 MB limit for file size
+  },
+  fileFilter: (req, file, cb) => {
+    // Check file type
+    if (!file.originalname.match(/\.(jpg|jpeg|png|gif)$/)) {
+      return cb(new Error('Only image files are allowed'));
+    }
+    cb(null, true);
+  }
+});
+
+app.post('/uusiResepti', upload.single('kuva'), (req, res) => {
   const { nimi, ainesosat, valmistuskuvaus, avainsanat } = req.body;
-  const INSERT_RECIPE_QUERY = 'INSERT INTO mydb.Resepti (nimi, ainesosat, valmistuskuvaus, avainsanat, Käyttäjä_idKäyttäjä, Käyttäjä_Sähköposti_sähköposti) VALUES (?, ?, ?, ?, ?, ?)';
+  const INSERT_RECIPE_QUERY = 'INSERT INTO mydb.Resepti (nimi, ainesosat, valmistuskuvaus, kuvat, avainsanat, Käyttäjä_idKäyttäjä, Käyttäjä_Sähköposti_sähköposti) VALUES (?, ?, ?, ?, ?, ?, ?)';
   const userId = req.session.userId;
   const userEmail = req.session.userEmail;
-  db.query(INSERT_RECIPE_QUERY, [nimi, ainesosat, valmistuskuvaus, avainsanat, userId, userEmail], (err, result) => {
+  // Get file path of uploaded image (multer adds 'file' or 'files' object to the request)
+  const kuvaPath = req.file ? req.file.path : null;
+
+  db.query(INSERT_RECIPE_QUERY, [nimi, ainesosat, valmistuskuvaus, kuvaPath, avainsanat, userId, userEmail], (err, result) => {
     if (err) {
       console.error('Error creating recipe:', err);
       return res.status(500).send('Error creating recipe');
