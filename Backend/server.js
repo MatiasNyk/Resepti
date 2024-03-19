@@ -224,6 +224,25 @@ app.listen(PORT, () => {
     console.log(`Listening on port ${PORT}`)
 })
 
+// Reseptin lisääminen tietokantaan
+/*
+app.post('/resepti', (req, res) => {
+  const { nimi, ainesosat, valmistuskuvaus, avainsanat, nakyvyys } = req.body;
+  // Oletetaan, että käyttäjän id ja sähköposti tunnistetaan kirjautumisen perusteella
+  const kayttajaId = // Kirjautuneen käyttäjän ID;
+  const kayttajaSahkoposti = // Kirjautuneen käyttäjän sähköposti;
+
+  const query = 'INSERT INTO resepti (nimi, ainesosat, valmistuskuvaus, avainsanat, Käyttäjä_idKäyttäjä, Käyttäjä_Sähköposti_sähköposti) VALUES (?, ?, ?, ?, ?, ?)';
+  db.query(query, [nimi, ainesosat, valmistuskuvaus, avainsanat, kayttajaId, kayttajaSahkoposti], (err, results) => {
+    if (err) {
+      console.error('Error adding recipe:', err);
+      res.status(500).send('Error adding recipe');
+      return;
+    }
+    res.send({ message: 'Recipe added succesfully', idResepti: results.insertId });
+  });
+});
+*/
 
 // Reseptin haku tietokannasta
 app.get('/resepti', (req, res) => {

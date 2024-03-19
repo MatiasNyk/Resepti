@@ -222,8 +222,8 @@
           <img src="${resepti.kuvat}" class="card-img-top" alt="${resepti.nimi}">
           <div class="card-body">
               <h5 class="card-title">${resepti.nimi}</h5>
-              <p class="card-text">${resepti.valmistuskuvaus}</p>
-              <a href="/resepti/${resepti.idResepti}" class="btn btn-outline-primary stretched-link">Katso resepti</a>
+              <p class="card-text">${resepti.ainesosat.substring(0, 100)}...</p>
+              <a href="recipe.html${resepti.idResepti}" class="btn btn-outline-primary stretched-link">Katso resepti</a>
           </div>
       </div>
       `;
@@ -232,6 +232,8 @@
   })
   .catch(error => console.error('Virhe ladattessa reseptejä:', error));
   
+  // <a href="/resepti/${resepti.idResepti}" class="btn btn-outline-primary stretched-link">Katso resepti</a>
+
   </script>
 
 </body>
