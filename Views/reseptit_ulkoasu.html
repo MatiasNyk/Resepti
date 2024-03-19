@@ -89,7 +89,7 @@
 <div class="container">
     <h3>Uusimmat reseptit</h3>
     <br>
-    <div class="row">
+    <div id="reseptiContainer" class="row">
         <div class="col-md-4">
             <div class="card">
                 <img src="resepti1.jpg" class="card-img-top" alt="Resepti1">
@@ -153,7 +153,7 @@
             </div>
         </div>
     </div><br>
-    <div class="row">
+    <div id="reseptiContainer" class="row">
         <div class="col-md-4">
             <div class="card">
                 <img src="resepti7.jpg" class="card-img-top" alt="Resepti7">
@@ -208,6 +208,30 @@
   window.onload = function() {
     tarkistaKirjautuminen();
   };
+
+  /*
+  fetch('/resepti')
+  .then(response => response.json())
+  .then(resepti => {
+    const container = document.getElementById('reseptiContainer');
+    resepti.forEach(resepti => {
+      const reseptiDiv = document.createElement('div');
+      reseptiDiv.classList.add('col-md-4');
+      reseptiDiv.innerHTML = `
+      <div class="card">
+          <img src="${resepti.kuvat}" class="card-img-top" alt="${resepti.nimi}">
+          <div class="card-body">
+              <h5 class="card-title">${resepti.nimi}</h5>
+              <p class="card-text">${resepti.valmistuskuvaus}</p>
+              <a href="/resepti/${resepti.idResepti}" class="btn btn-outline-primary stretched-link">Katso resepti</a>
+          </div>
+      </div>
+      `;
+      container.appendChild(reseptiDiv);
+    });
+  })
+  .catch(error => console.error('Virhe ladattessa reseptejä:', error));
+  */
   </script>
 
 </body>

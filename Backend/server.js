@@ -66,13 +66,7 @@ app.get('/reseptit_ulkoasu.html', (req, res) => {
 })
 
 app.get('/user-profile.html', (req, res) => {
-  if (req.session.userId) {
-    // Jos käyttäjän istuntotietoihin on tallennettu käyttäjäID, käyttäjä on kirjautunut sisään
     res.sendFile(path.join(__dirname, '../Views', '/user-profile.html'));
-  } else {
-    // Muussa tapauksessa käyttäjä ei ole kirjautunut sisään
-    res.redirect('/');
-  }
 })
 
 app.get('/signup-modal.html', (req, res) => {
@@ -158,7 +152,7 @@ app.post('/login', (req, res) => {
       console.log(results[0].nimimerkki);
       //req.session.user = { id: results[0].idKäyttäjä, username: results[0].nimimerkki };
       req.session.userId = results[0].idKäyttäjä;
-      res.redirect('/user-profile.html');
+      res.redirect('/');
     });
   });
 });
@@ -215,7 +209,7 @@ app.get('/search', (req, res) => {
     return;
   }
 
-  const sql = `SELECT * FROM mydb.Resepti WHERE nimi LIKE '%${query}%'`; // Assuming you have a 'nimi' column
+  const sql = `SELECT * FROM Resepti WHERE nimi LIKE '%${query}%'`; // Assuming you have a 'nimi' column
   connection.query(sql, (err, results) => {
     if (err) {
       console.error('Error executing SQL query:', err);
@@ -226,27 +220,22 @@ app.get('/search', (req, res) => {
   });
 });
 
-// Route to access user profile
-app.get('/profile', (req, res) => { 
-  const userId = req.session.userId;
-  // Fetch user data from the database based on user ID
-  db.query('SELECT nimimerkki, nimi, Sähköposti_sähköposti AS email FROM mydb.Käyttäjä WHERE idKäyttäjä = ?', [userId], (err, results) => {
-    if (err) {
-      console.log("error fetching user data");
-      return res.status(500).json({ error: 'Error fetching user data' });
-    }
-    if (!results || results.length === 0) {
-      console.log("error: user not found ");
-      return res.status(404).json({ error: 'User not found' });
-    }
-    const userData = results[0];
-    res.json(userData); // Send user data as JSON response
-  });
-});
-
-
 app.listen(PORT, () => {
     console.log(`Listening on port ${PORT}`)
+})
+
+
+// Reseptin haku tietokannasta
+app.get('/resepti', (req, res) => {
+  const query = 'SELECT idResepti, nimi, ainesosat, valmistuskuvaus, kuvat, avainsanat, Käyttäjä_idKäyttäjä, Käyttäjä_Sähköposti_sähköposti FROM resepti';
+  db.query(query, (err, results) => {
+    if (err) {
+      console.error('Virhe haettaessa reseptejä:', err);
+      res.status(500).send('Virhe tietokantahaussa');
+      return;
+    }
+    res.json(results);
+  })
 })
 
 

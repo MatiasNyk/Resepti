@@ -240,6 +240,39 @@
 	  alert('Resepti poistettu.');
 	  // Voit tässä lisätä esimerkiksi AJAX-kutsun palvelimelle poistaaksesi reseptin tietokannasta
 	}
+
+  function haeReseptitJaNayta() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', '/resepti', true);
+    xhr.onload = function () {
+      if (this.status === 200) {
+        var resepti = JSON.parse(this.responseText);
+        var output = '';
+        resepti.forEach(function(resepti) {
+          output += '<div>' +
+                      '<h3>' + resepti.reseptinNimi + '</h3>' +
+                      '<p>Ainesosat: ' + resepti.ainesosat + '</p>' +
+                      '<p>Valmistuskuvaus: ' + resepti.valmistuskuvaus + '</p>' +
+                      '<p>Kuvat: ' + resepti.kuvat + '</p>' + // Tässä oletetaan, että kuvat-kenttä sisältää yksittäisen kuvan URL:n. Jos sisältää useampia, sinun on käsiteltävä se erikseen.
+                      '<p>Avainsanat: ' + resepti.avainsanat + '</p>' +
+                      '<p>Tekijä: ' + resepti.nimimerkki + ' (' + resepti.Sähköposti_sähköposti + ')</p>' +
+                    '</div>';
+        });
+        document.getElementById('reseptit').innerHTML = output;
+      } else {
+        console.error('Virhe ladattaessa reseptejä: ' + this.status);
+      }
+    };
+    xhr.onerror = function() {
+      console.error('Verkkovirhe');
+    };
+    xhr.send();
+  }
+
+  window.onload = function() {
+    haeReseptitJaNayta();
+  };
+
 </script>
 
 </body>
