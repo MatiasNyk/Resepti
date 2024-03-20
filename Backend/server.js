@@ -284,7 +284,7 @@ app.post('/resepti', (req, res) => {
 
 // Reseptin haku tietokannasta
 app.get('/resepti', (req, res) => {
-  const query = 'SELECT idResepti, nimi, ainesosat, valmistuskuvaus, kuvat, avainsanat, Käyttäjä_idKäyttäjä, Käyttäjä_Sähköposti_sähköposti FROM resepti';
+  const query = 'SELECT * FROM resepti ORDER BY idResepti DESC';
   db.query(query, (err, results) => {
     if (err) {
       console.error('Virhe haettaessa reseptejä:', err);
