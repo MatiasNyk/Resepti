@@ -5,6 +5,7 @@ const path = require('path');
 const bcrypt = require('bcrypt');
 const multer = require('multer');
 const session = require('express-session');
+const nodemailer = require('nodemailer');
 //ei toimi const userRoutes = require('./routes/user');
 
 const crypto = require('crypto');
@@ -206,6 +207,35 @@ app.post('/delete-account', (req, res) => {
     req.session.destroy();
     // Redirect the user to a confirmation page or display a success message
     res.redirect('/');
+  });
+});
+
+app.post('/resetpassword', (req, res) => {
+  const email = req.body.email;
+
+  let transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+          user: 'reseptisovellus@gmail.com', // Tähän syötetään sähköpostiosoitteesi, josta lähetät salasanan palautuslinkin
+          pass: 'Ohjelmistotuotanto_2' // Tähän syötetään sähköpostisi salasana
+      }
+  });
+
+  let mailOptions = {
+      from: 'reseptisovellus@gmail.com',
+      to: email,
+      subject: 'Salasanan palautus',
+      text: 'Klikkaa tätä linkkiä palauttaaksesi salasanasi: http://example.com/resetpassword'
+  };
+
+  transporter.sendMail(mailOptions, (error, info) => {
+      if (error) {
+          console.log(error);
+          res.status(500).send("Virhe salasanan palautuksessa.");
+      } else {
+          console.log('Email sent: ' + info.response);
+          res.status(200).send("Salasanan palautuslinkki lähetettiin sähköpostiisi.");
+      }
   });
 });
 

@@ -26,6 +26,7 @@
 			  <label for="forgotPassword">Syötä sähköpostiosoite salasanan palautusta varten.</label>
 			  <input type="email" class="form-control" id="forgotPassword" placeholder="Syötä sähköpostiosoite">
 			  <button type="button" class="btn btn-success mt-2 float-right" id="resetPasswordButton">Palauta salasana</button>
+			  <div id="message"></div>
 			  <br>
 			</div>
 			<button type="button" class="btn btn-secondary" data-dismiss="modal">Peruuta</button>
@@ -45,11 +46,35 @@
 		  $('#forgotPasswordSection').hide();
 		}
 	  });
-  
-	  $('#resetPasswordButton').click(function(){
+	  
+	  /*$('#resetPasswordButton').click(function(){
 		// Tässä voit lisätä koodin salasanan palautuksen toiminnallisuudelle
 		alert('Salasana palautettu sähköpostiin.');
 		// Tämä on vain esimerkki, oikea toiminnallisuus tulee liittää palvelimen puolelle
-	  });
+	  });*/
+
+	document.getElementById("resetPasswordButton").addEventListener("click", function() {
+    var email = document.getElementById("forgotPassword").value;
+
+    fetch('/resetpassword', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email: email })
+    })
+    .then(response => {
+        if (response.ok) {
+            document.getElementById("message").innerHTML = "Salasanan palautuslinkki lähetettiin sähköpostiisi.";
+        } else {
+            document.getElementById("message").innerHTML = "Virhe palautettaessa salasanaa.";
+        }
+    })
+    .catch(error => {
+        console.error('Virhe:', error);
+        document.getElementById("message").innerHTML = "Virhe palautettaessa salasanaa.";
+    });
+});
+
 	});
   </script>
