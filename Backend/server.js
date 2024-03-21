@@ -97,7 +97,7 @@ app.post('/register', (req, res) => {
     const isAdminFinal = isAdmin === null ? false : isAdminBoolean;
     const SELECT_USER_QUERY = 'SELECT * FROM mydb.Käyttäjä WHERE nimimerkki = ?';
     const INSERT_USER_QUERY = 'INSERT INTO mydb.Käyttäjä (nimi, nimimerkki, salasana, Sähköposti_sähköposti, isAdmin) VALUES (?, ?, ?, ?, ?)';
-    console.log(isAdmin);
+    //console.log(isAdmin);
     // Check if the username already exists
     db.query(SELECT_USER_QUERY, [signupUsername], (err, results) => {
       if (err) {
@@ -107,22 +107,32 @@ app.post('/register', (req, res) => {
       if (results.length > 0) {
         return res.status(409).send('Username already exists');
       }
-      
-      // Hash the password
-      bcrypt.hash(signupPassword, 10, (hashErr, hashedPassword) => {
-        if (hashErr) {
-          return res.status(500).send('Error hashing password');
+      db.query('SELECT * FROM mydb.käyttäjä WHERE Sähköposti_sähköposti = ?', [signupEmail], (err, result) => {
+        if (err) {
+          console.error('Error querying database:', err);
+          return res.status(500).send('Error checking email availability');
         }
+    
+        if (result.length > 0) {
+          // Email is already in use
+          return res.status(400).send('Email is already in use');
+        }
+          // Hash the password
+          bcrypt.hash(signupPassword, 10, (hashErr, hashedPassword) => {
+            if (hashErr) {
+              return res.status(500).send('Error hashing password');
+            }
         
-        // Insert the new user into the database
-        db.query(INSERT_USER_QUERY, [signupName, signupUsername, hashedPassword, signupEmail, isAdminFinal], (insertErr) => {
-          if (insertErr) {
-            console.error('Error registering user:', insertErr);
-            return res.status(500).send('Error registering user');
-          }
-  
-          res.status(201).send('User registered successfully');
-        });
+            // Insert the new user into the database
+            db.query(INSERT_USER_QUERY, [signupName, signupUsername, hashedPassword, signupEmail, isAdminFinal], (insertErr) => {
+              if (insertErr) {
+                console.error('Error registering user:', insertErr);
+                return res.status(500).send('Error registering user');
+              }
+      
+              res.status(201).send('User registered successfully');
+            });
+          });
       });
     });
 });
@@ -156,8 +166,8 @@ app.post('/login', (req, res) => {
       // Passwords match, user is authenticated
       // You can generate a session/token here
       // Store user data in session
-      console.log(results[0].idKäyttäjä);
-      console.log(results[0].nimimerkki);
+      //console.log(results[0].idKäyttäjä);
+      //console.log(results[0].nimimerkki);
       //req.session.user = { id: results[0].idKäyttäjä, username: results[0].nimimerkki };
       req.session.userId = results[0].idKäyttäjä;
       req.session.userEmail = results[0].Sähköposti_sähköposti;
