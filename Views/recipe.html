@@ -11,36 +11,33 @@
 
 <!-- Header -->
 <header>
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <div class="container">
-      <a id="otsikko" class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ml-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="#">Etusivu</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="reseptit_ulkoasu.html">Reseptit</a>
-          </li>
-          <li class="nav-item" id="omaProfiiliLink">
-			<a class="nav-link" href="user-profile.html">Oma profiili</a>
-		  </li>
-		  <li class="nav-item" id="omaProfiiliLink" style="display: none;">
-			  <a class="nav-link" href="user-profile.html">Oma profiili</a>
-			</li>
-			<li class="nav-item">
-			  <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
-			</li>
-			<li class="nav-item">
-			  <a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#signupModal">Rekisteröidy</a>
-			</li>
-		  </ul>
+	<nav class="navbar navbar-expand-lg navbar-light bg-light">
+		<div class="container">
+		  <a id="otsikko" class="navbar-brand font-weight-bold" href="#">Reseptisovellus</a>
+		  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		  </button>
+		  <div class="collapse navbar-collapse" id="navbarNav">
+			<ul class="navbar-nav ml-auto">
+			  <li class="nav-item">
+				<a class="nav-link" href="index.html">Etusivu</a>
+			  </li>
+			  <li class="nav-item">
+				<a class="nav-link" href="reseptit_ulkoasu.html">Reseptit</a>
+			  </li>
+			  <li class="nav-item" id="omaProfiiliLink" style="display: none;">
+				<a class="nav-link" href="user-profile.html">Oma profiili</a>
+			  </li>
+			  <li class="nav-item">
+				<a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#loginModal">Kirjaudu sisään</a>
+			  </li>
+			  <li class="nav-item">
+				<a class="nav-link font-weight-bold" href="#" data-toggle="modal" data-target="#signupModal">Rekisteröidy</a>
+			  </li>
+			</ul>
+		  </div>
 		</div>
-	  </div>
-	</nav>
+	  </nav>
 </header>
 
   <!-- Lisätty kirjautumismodaaliin viittaava tiedosto -->
@@ -75,19 +72,23 @@
   });
 </script>
 
-<!-- Reseptin tiedot -->
+<div id="recipeDetails">
+    <!-- Recipe details will be displayed here -->
+</div>
+
+<!-- Reseptin tiedot --
 <div class="container mt-4">
-  <!-- Reseptin nimi -->
+ 
   <h2 id="reseptinNimi">Herkullinen Pasta</h2>
 
-   <!-- Kuva reseptistä -->
+
    <div class="row justify-content-center mb-4">
 		<div class="col-md-6">
 			<img src="reseptikuva.jpg" class="img-fluid" alt="Herkullinen Pasta">
 		</div>
    </div>
 
-   <!-- Tekijä -->
+
    <div class="row mt-4">
 		<div class="col-md-6">
 			<h6>Tekijä:</h6>
@@ -95,7 +96,7 @@
 		</div>
    </div>
 
-   <!-- Ainesosat ja valmistusohje -->
+
    <div class="row">
 		<div class="col-md-6">
 			<h3 class="mt-4">Ainesosat:</h3>
@@ -114,14 +115,24 @@
 				<li>Ripottele päälle juustoraastetta ja nauti!</li>
 			</ol>
 		</div>
-   </div>
+   </div>-->
  
-   <!-- Valinnaiset toiminnot (vain rekisteröityneille käyttäjille) -->
+
+   <div style="margin-left: 11%;">
    <div class="mt-4">
-	 <button type="button" class="btn btn-primary" style="display: none;" onclick="muokkaaReseptia()">Muokkaa</button>
-	 <button type="button" class="btn btn-danger" style="display: none;" onclick="poistaResepti()">Poista</button>
-	 <button type="button" class="btn btn-success mt-1" style="display: none;" id="lisaaSuosikkeihin">Lisää suosikkeihin</button>
+	 <button type="button" class="btn btn-primary" onclick="muokkaaReseptia()">Muokkaa</button>
+	 <button type="button" class="btn btn-danger"  onclick="poistaResepti()">Poista</button>
    </div>
+
+   <div id="lisaaSuosikkeihin" style="display: none;">
+    <!-- Suosikin lisäys -->
+    <form action="/favorites" method="POST">
+        <input type="hidden" name="recipeId" id="recipeIdInput" value=""> <!-- Replace 123 with the actual recipe ID -->
+        <button type="submit" class="btn btn-success mt-1">Lisää suosikkeihin</button>
+    </form>
+
+</div>
+
 
   <!-- Lisää sähköpostiosoitteen lähettämistä varten -->
   <div class="mt-4">
@@ -129,6 +140,8 @@
     <input type="email" class="form-control mb-2" style="width:50%" placeholder="Syötä sähköpostiosoite">
     <button type="button" class="btn btn-info">Lähetä</button>
   </div>
+
+</div>
 
   
   <!-- Muokkauslomake (oletuksena piilotettu) -->
@@ -165,9 +178,6 @@
     <button type="button" class="btn btn-secondary" onclick="peruutaMuokkaus()">Peruuta</button>
   </div>-->
 </div>
-<div id="recipeDetails">
-    <!-- Recipe details will be displayed here -->
-</div>
 
 <script>
     // Fetch recipe details based on ID from URL parameter
@@ -183,6 +193,9 @@
         recipeDetailsDiv.innerHTML = `
 		<div class="container mt-4">
 			<h2>${recipe.nimi}</h2>
+			
+			<p class="mt-4"><strong>Tekijä:</strong> ${recipe.Käyttäjä_idKäyttäjä}</p>
+   			
 			<div class="row">
 				<div class="col-md-6">
           			<h3 class="mt-4">Ainesosat:</h3>
@@ -195,13 +208,15 @@
 					<p>${recipe.valmistuskuvaus}</p>
 				</div>
 			</div>
-			<p>Avainsanat: ${recipe.avainsanat}</p>
+			<p><strong>Avainsanat:</strong> ${recipe.avainsanat}</p>
 		</div>
         `;
       })
       .catch(error => {
         console.error('Error fetching recipe details:', error);
       });
+
+	  document.getElementById('recipeIdInput').value = recipeId;
 </script>
 
 
@@ -209,7 +224,6 @@
 <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
-
 
 <script>
 	// Tarkistetaan käyttäjän kirjautumisen tila palvelimelta
@@ -224,13 +238,13 @@
 	  .then(data => {
 		// console.log('Vastaus: ', data); // Debuggausta varten
 		if (data.kirjautunut) {
-			document.getElementById('lisaaSuosikkeihin').style.display = 'block';
 		  document.querySelectorAll('.font-weight-bold').forEach(link => {
 			link.style.display = 'none';
+		  });
 		  // Näytä otsikko
 		  document.getElementById('otsikko').style.display = 'inline-block';
-		  });
 		  document.getElementById('omaProfiiliLink').style.display = 'block';
+		  document.getElementById('lisaaSuosikkeihin').style.display = 'block';
 		} else {
 		  document.querySelectorAll('.font-weight-bold').forEach(link => {
 			link.style.display = 'inline-block';
@@ -329,6 +343,7 @@
 	  // Voit tässä lisätä esimerkiksi AJAX-kutsun palvelimelle poistaaksesi reseptin tietokannasta
 	}
 
+	/*
   function haeReseptitJaNayta() {
     var xhr = new XMLHttpRequest();
     xhr.open('GET', '/resepti', true);
@@ -359,7 +374,7 @@
 
   window.onload = function() {
     haeReseptitJaNayta();
-  };
+  };*/
 
 </script>
 

@@ -252,6 +252,24 @@ app.post('/resetpassword', (req, res) => {
   });
 });
 
+// Add recipe to favorites
+app.post('/favorites', (req, res) => {
+  const userId = req.session.userId;
+  const recipeId = req.body.recipeId;
+  console.log(userId);
+  // Insert the favorite into the database
+  db.query('INSERT INTO mydb.suosikit (user_id, recipe_id) VALUES (?, ?)',
+    [userId, recipeId],
+    (err, result) => {
+      if (err) {
+        console.error('Error adding favorite:', err);
+        return res.status(500).send('Error adding favorite');
+      }
+      res.status(201).send('Recipe added to favorites');
+    });
+});
+
+
 // Set up multer middleware
 const upload = multer({
   dest: 'uploads/', // Destination directory for uploaded files
