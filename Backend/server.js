@@ -141,9 +141,9 @@ app.post('/register', (req, res) => {
 // Route for handling login
 app.post('/login', (req, res) => {
   const { username, password } = req.body;
-  const SELECT_USER_QUERY = 'SELECT * FROM mydb.Käyttäjä WHERE nimimerkki = ?';
+  const SELECT_USER_QUERY = 'SELECT * FROM mydb.Käyttäjä WHERE nimimerkki = ? OR Sähköposti_sähköposti = ?';
 
-  db.query(SELECT_USER_QUERY, [username], (err, results) => {
+  db.query(SELECT_USER_QUERY, [username, username], (err, results) => {
     if (err) {
       return res.status(500).send('Error retrieving user from database');
     }
