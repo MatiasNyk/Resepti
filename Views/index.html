@@ -6,6 +6,18 @@
   <title>Reseptisovellus</title>
   <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <style>
+    #searchResults {
+    position: absolute;
+    z-index: 9999; /* Adjust the value as needed */
+    background-color: white; /* Set the background color */
+    /*border: 1px solid #ccc; *//* Add border for better visibility */
+    width: calc(100% - 2px); /* Adjust width */
+    max-height: 200px; /* Adjust max height as needed */
+    overflow-y: auto; /* Enable vertical scrolling if needed */
+    }
+  </style>
+  
 </head>
 <body>
 
@@ -84,9 +96,9 @@
 	<form class="form-inline">
 	  <input id="searchInput" class="form-control mr-sm-2" type="search" placeholder="Etsi reseptejä" aria-label="Search">
 	  <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Hae</button>
-    <ul id="searchResults" class="list-group"></ul>
 	</form>
-  </div>
+  <ul id="searchResults" class="list-group"></ul>
+</div>
 
 <br>
 
@@ -116,12 +128,15 @@
           searchResults.innerHTML = '<li class="list-group-item">No results found</li>';
       } else {
           results.forEach(result => {
-              const li = document.createElement('li');
+              const li = document.createElement('a'); // 'li' vaihdettu 'a'
               li.textContent = result.nimi; // assuming the result has a 'nimi' property
+              li.href = "recipe.html?id=" + result.idResepti;
               li.classList.add('list-group-item');
               searchResults.appendChild(li);
           });
       }
+    const inputWidth = searchInput.offsetWidth;
+    searchResults.style.width = inputWidth + 'px';
   }
 </script>
 
