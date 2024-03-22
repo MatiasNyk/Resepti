@@ -310,7 +310,7 @@ app.get('/search', (req, res) => {
     return;
   }
 
-  const sql = `SELECT * FROM mydb.Resepti WHERE nimi LIKE '%${query}%'`; // Assuming you have a 'nimi' column
+  const sql = `SELECT * FROM mydb.Resepti WHERE nimi LIKE '%${query}%' OR ainesosat LIKE '%${query}%' OR avainsanat LIKE '%${query}%'`;
   db.query(sql, (err, results) => {
     if (err) {
       console.error('Error executing SQL query:', err);
