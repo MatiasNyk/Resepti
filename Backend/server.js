@@ -40,6 +40,9 @@ db.connect(err => {
 // Middleware for parsing application/x-www-form-urlencoded
 app.use(bodyParser.urlencoded({ extended: false }));
 
+// Middleware to parse JSON requests
+app.use(express.json());
+
 app.use(session({
   secret: randomString, // Change this to a long, random string
   resave: false,
@@ -297,6 +300,26 @@ app.get('/search', (req, res) => {
       return;
     }
     res.json(results);
+  });
+});
+
+// Route to fetch recipe details based on ID
+app.get('/recipes/:id', (req, res) => {
+  const recipeId = req.params.id;
+
+  // Query the database for the recipe with the matching ID
+  db.query('SELECT * FROM mydb.resepti WHERE idResepti = ?', [recipeId], (err, result) => {
+    if (err) {
+      console.error('Error querying database:', err);
+      res.status(500).send('Error fetching recipe details');
+      return;
+    }
+
+    if (result.length === 0) {
+      res.status(404).send('Recipe not found');
+    } else {
+      res.json(result[0]);
+    }
   });
 });
 
