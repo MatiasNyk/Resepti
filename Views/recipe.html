@@ -276,7 +276,7 @@
 	// Funktio, joka avaa reseptin tiedot muokattaviksi
 	function muokkaaReseptia() {
 	  // Piilotetaan normaali näkymä ja näytetään muokkauslomake
-	  document.getElementById('nimiInput').value = document.getElementById(reseptinNimi).textContent;
+	  document.getElementById('nimiInput').value = document.getElementById('reseptinNimi').textContent;
 	  var ainesosat = Array.from(document.getElementById('ainesosa-lista').children).map(li => li.textContent).join(', ');
 	  document.getElementById('ainesosatInput').value = ainesosat;
 	  var valmistusohjeet = Array.from(document.getElementById('valmistusohje-lista').children).map(li => li.textContent).join('. ');
