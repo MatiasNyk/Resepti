@@ -326,18 +326,53 @@ app.get('/recipes/:id', (req, res) => {
   const recipeId = req.params.id;
 
   // Query the database for the recipe with the matching ID
-  db.query('SELECT * FROM mydb.resepti WHERE idResepti = ?', [recipeId], (err, result) => {
+  db.query('SELECT * FROM mydb.resepti WHERE idResepti = ?', [recipeId], (err, recipeResult) => {
     if (err) {
       console.error('Error querying database:', err);
       res.status(500).send('Error fetching recipe details');
       return;
     }
 
-    if (result.length === 0) {
+    if (recipeResult.length === 0) {
       res.status(404).send('Recipe not found');
-    } else {
-      res.json(result[0]);
-    }
+      return;
+    } //else {
+      //res.json(result[0]);
+    //}
+
+    const recipeData = recipeResult[0];
+
+    // Fetch the user's username based on the user ID from the recipe data
+    db.query('SELECT nimimerkki FROM mydb.Käyttäjä WHERE idKäyttäjä = ?', [recipeData.Käyttäjä_idKäyttäjä], (err, userResult) => {
+      if (err) {
+        console.error('Error querying database for user:', err);
+        res.status(500).send('Error fetching user details');
+        return;
+      }
+
+      if (userResult.length === 0) {
+        res.status(404).send('User not found');
+        return;
+      }
+
+      const userData = userResult[0];
+
+      // Include the user's username in the recipe data
+      const recipeWithUsername = {
+        Käyttäjä_idKäyttäjä: recipeData.idResepti,
+        nimi: recipeData.nimi,
+        ainesosat: recipeData.ainesosat,
+        valmistuskuvaus: recipeData.valmistuskuvaus,
+        kuvat: recipeData.kuvat,
+        avainsanat: recipeData.avainsanat,
+        Käyttäjä_idKäyttäjä: recipeData.Käyttäjä_idKäyttäjä,
+        Käyttäjä_Sähköposti_sähköposti: recipeData.Käyttäjä_Sähköposti_sähköposti,
+        nimimerkki: userData.nimimerkki  // Add the username here
+      };
+
+      // Send the response with recipe details including user's username
+      res.json(recipeWithUsername);
+    });
   });
 });
 
