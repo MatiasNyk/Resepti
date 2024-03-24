@@ -230,7 +230,7 @@ app.post('/resetpassword', (req, res) => {
       service: 'gmail',
       auth: {
           user: 'reseptisovellus@gmail.com', // Tähän syötetään sähköpostiosoitteesi, josta lähetät salasanan palautuslinkin
-          pass: 'Ohjelmistotuotanto_2' // Tähän syötetään sähköpostisi salasana
+          pass: 'vldy thnc kojh xgwk' // Tähän syötetään sähköpostisi salasana
       }
   });
 
