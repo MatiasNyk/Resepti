@@ -376,6 +376,73 @@ app.get('/recipes/:id', (req, res) => {
   });
 });
 
+// Reseptin muokkaus
+app.put('/recipes/:id', (req, res) => {
+  // Oletetaan, että sessiossa on käyttäjän id
+  const userId = req.session.userId;
+  const recipeId = req.params.id;
+  const { nimi, ainesosat, valmistuskuvaus } = req.body;
+
+  if (!userId) {
+    return res.status(401).send('Kirjautuminen vaaditaan.');
+  }
+
+  // Tarkista ensin, että käyttäjä on reseptin luoja
+  const checkQuery = 'SELECT Käyttäjä_idKäyttäjä FROM mydb.Resepti WHERE idResepti = ?';
+  db.query(checkQuery, [recipeId], (err, results) => {
+    if (err) {
+      console.error('Tietokantavirhe:', err);
+      return res.status(500).send('Palvelinvirhe.');
+    }
+    if (results.length === 0 || results[0].Käyttäjä_idKäyttäjä !== userId) {
+      return res.status(403).send('Ei oikeutta muokata reseptiä.');
+    }
+
+    // Jos käyttäjällä on oikeudet, päivitä resepti
+    const updateQuery = 'UPDATE mydb.Resepti SET nimi = ?, ainesosat = ?, valmistuskuvaus = ? WHERE idResepti = ?';
+    db.query(updateQuery, [nimi, ainesosat, valmistuskuvaus, recipeId], (updateErr, updateResults) => {
+      if (updateErr) {
+        console.error('Muokkausvirhe:', updateErr);
+        return res.status(500).send('Muokkaus epäonnistui.');
+      }
+      res.send('Resepti päivitetty onnistuneesti.');
+    });
+  });
+});
+
+
+// Reseptin poistaminen
+app.delete('/recipes/:id', (req, res) => {
+  const userId = req.session.userId;
+  const recipeId = req.params.id;
+
+  if (!userId) {
+    return res.status(401).send('Kirjautuminen vaaditaan.');
+  }
+
+  // Tarkista, että käyttäjä on reseptin luoja
+  const checkQuery = 'SELECT Käyttäjä_idKäyttäjä FROM mydb.Resepti WHERE idResepti = ?';
+  db.query(checkQuery, [recipeId], (err, results) => {
+    if (err) {
+      console.error('Tietokantavirhe:', err);
+      return res.status(500).send('Palvelinvirhe.');
+    }
+    if (results.length === 0 || results[0].Käyttäjä_idKäyttäjä !== userId) {
+      return res.status(403).send('Ei oikeutta poistaa reseptiä.');
+    }
+
+    // Jos käyttäjällä on oikeudet, poista resepti
+    const deleteQuery = 'DELETE FROM mydb.Resepti WHERE idResepti = ?';
+    db.query(deleteQuery, [recipeId], (deleteErr, deleteResults) => {
+      if (deleteErr) {
+        console.error('Poistovirhe:', deleteErr);
+        return res.status(500).send('Reseptin poisto epäonnistui.');
+      }
+      res.send('Resepti poistettu onnistuneesti.');
+    });
+  });
+});
+
 
 
 // Reseptin lisääminen tietokantaan
