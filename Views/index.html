@@ -144,7 +144,8 @@
 <div class="container">
   <h3>Uusimmat reseptit</h3>
   <br>
-  <div class="card-deck">
+  <div id="recipesdiv" class="row"></div>
+  <!-- <div class="card-deck">
     <div class="card">
       <img src="recipe1.jpg" class="card-img-top" alt="Ruokakuva">
       <div class="card-body">
@@ -161,8 +162,7 @@
         <a href="#" class="btn btn-primary">Lue lisää</a>
       </div>
     </div>
-    <!-- Lisää tarvittaessa lisää reseptejä samalla kaavalla -->
-  </div>
+  </div>-->
 </div>
 
 <!-- Bootstrap JS and dependencies -->
@@ -204,6 +204,29 @@
 window.onload = function() {
   tarkistaKirjautuminen();
 };
+
+fetch('/reseptituusin')
+  .then(response => response.json())
+  .then(reseptit => {
+    const container = document.getElementById('recipesdiv');
+    reseptit.forEach(resepti => {
+      const reseptiDiv = document.createElement('div');
+      reseptiDiv.classList.add('col-md-4');
+      reseptiDiv.innerHTML = `
+      <div class="card">
+          <img src="${resepti.kuvat}" class="card-img-top" alt="${resepti.nimi}">
+          <div class="card-body">
+              <h5 class="card-title">${resepti.nimi}</h5>
+              <p class="card-text">${resepti.valmistuskuvaus.substring(0, 100)}...</p>
+              <a href="recipe.html?id=${resepti.idResepti}" class="btn btn-primary stretched-link">Katso resepti</a>
+          </div>
+      </div>
+      `;
+      container.appendChild(reseptiDiv);
+    });
+  })
+  .catch(error => console.error('Virhe ladattessa uusimpia reseptejä:', error));
+
 </script>
 
 </body>

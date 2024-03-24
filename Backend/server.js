@@ -443,6 +443,18 @@ app.delete('/recipes/:id', (req, res) => {
   });
 });
 
+// Reseptin haku tietokannasta uusimpien reseptien osalta
+app.get('/reseptituusin', (req, res) => {
+  const query = 'SELECT * FROM resepti ORDER BY idResepti DESC LIMIT 2';
+  db.query(query, (err, results) => {
+    if (err) {
+      console.error('Virhe haettaessa uusimpia reseptejä:', err);
+      res.status(500).send('Virhe tietokantahaussa');
+      return;
+    }
+    res.json(results);
+  })
+})
 
 
 // Reseptin lisääminen tietokantaan
