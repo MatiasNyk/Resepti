@@ -194,7 +194,7 @@
 		<div class="container mt-4">
 			<h2 id="reseptinNimi">${recipe.nimi}</h2>
 			
-			<p class="mt-4"><strong>Tekijä:</strong> <span id="tekijaNimimerkki">${recipe.Käyttäjä_idKäyttäjä}</span></p>
+			<p class="mt-4"><strong>Tekijä:</strong> <span id="tekijaNimimerkki">${recipe.nimimerkki}</span></p>
    			
 			<div class="row">
 				<div class="col-md-6">
@@ -205,7 +205,7 @@
 				<div>
 				<div class="col-md-6">
           			<h3 class="mt-4">Valmistuskuvaus:</h3>
-					<ul id=valmistusohje">
+					<ul id=valmistusohje-lista">
 						${recipe.valmistuskuvaus.split(',').map(valmistusohje => `<li>${valmistusohje.trim()}</li>`).join('')}
 					</ul>
 				</div>
@@ -294,6 +294,7 @@
 		
 		// Päivitä ainesosat
 	  var newAinesosat = document.getElementById('ainesosatInput').value.split(', ');
+
 	  var ainesosaLista = document.getElementById('ainesosatInput');
 	  ainesosaLista.innerHTML = ''; // Tyhjennä nykyiset ainesosat
 	  newAinesosat.forEach(ainesosa => {
