@@ -281,6 +281,9 @@
 
   // Kutsutaan funktiota sivun latautuessa
   haeTekija();
+
+  const recipeId = document.getElementById('recipeIdInput').value;
+
 	// Funktio, joka avaa reseptin tiedot muokattaviksi
 	function muokkaaReseptia() {
 	  // Piilotetaan normaali näkymä ja näytetään muokkauslomake
@@ -294,6 +297,7 @@
 
 	// Funktio, joka tallentaa muutokset
 	function tallennaMuutokset() {
+
 		// Päivitä reseptin nimi
 	  var newNimi = document.getElementById('nimiInput').value;
 	  document.getElementById('nimiInput').textContent = newNimi;
@@ -372,6 +376,30 @@
 
 	// Funktio, joka poistaa reseptin tiedot tietokannasta
 	function poistaResepti() {
+		const recipeId = document.getElementById('recipeIdInput').value;
+
+		if (!confirm('Oletko varma, että haluat poistaa tämän reseptin?')) {
+			return; // Jos käyttäjä ei vahvista, lopetetaan toiminto
+		}
+
+		// Tee DELETE-pyyntö reseptin poistamiseksi
+		fetch(`/recipes/${recipeId}`, {
+			method: 'DELETE'
+		})
+		.then(response => {
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+			return response.text();
+		})
+		.then(() => {
+			alert('Resepti poistettu onnistuneesti.');
+			// window.location.href = '/';
+		})
+		.catch(error => {
+			console.error('Virhe poistaessa reseptiä.', error);
+			alert('Virhe poistaessa reseptiä. Yritä uudelleen.');
+		});
 	  // Tee jotain poistaaksesi reseptin tiedot tietokannasta
 	  alert('Resepti poistettu.');
 	  // Voit tässä lisätä esimerkiksi AJAX-kutsun palvelimelle poistaaksesi reseptin tietokannasta
