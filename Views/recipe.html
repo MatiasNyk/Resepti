@@ -321,6 +321,31 @@
 
 	  // Tallenna muutokset (esim. AJAX-kutsu palvelimelle)
 
+	  fetch(`/recipes/${recipeId}`, {
+		method: 'PUT',
+		headers: {
+			'Content-Type': 'application/json',
+		},
+		body: JSON.stringify({
+			nimi: newNimi,
+			ainesosat: newAinesosat,
+			valmistuskuvaus: newValmistusohje.join('. ')
+		})
+	  })
+	  .then(response => {
+		if (!response.ok) {
+			throw new Error('Network response was not ok');
+		}
+		return response.json();
+	  })
+	  .then(data => {
+		alert('Resepti päivitetty onnistuneesti!');
+	  })
+	  .catch(error => {
+		console.error('Virhe päivittäessä reseptiä:', error);
+		alert('Virhe päivittäessä reseptiä. Yritä uudelleen.');
+	  });
+
 	  // Piilotetaan muokkauslomake ja näytetään päivitetyt tiedot
 
 	  document.getElementById('muokkauslomake').style.display = 'none';
