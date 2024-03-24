@@ -325,6 +325,8 @@
 
 	  // Tallenna muutokset (esim. AJAX-kutsu palvelimelle)
 
+	  const recipeId = document.getElementById('recipeIdInput').value;
+
 	  fetch(`/recipes/${recipeId}`, {
 		method: 'PUT',
 		headers: {
