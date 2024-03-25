@@ -538,7 +538,7 @@ app.get('/kayttajan_omatreseptit', (req, res) => {
 });
 
 app.get('/kayttajan_suosikkireseptit', (req, res) => {
-  const userId = req.session.user_id; // Olettaen, että käyttäjän id on tallennettu istuntoon
+  const userId = req.session.userId; // Olettaen, että käyttäjän id on tallennettu istuntoon
 
   if (!userId) {
     res.status(401).json({ error: 'Käyttäjä ei ole kirjautunut sisään' });
