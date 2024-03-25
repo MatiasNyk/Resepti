@@ -92,6 +92,10 @@ app.get('/recipe.html', (req, res) => {
     res.sendFile(path.join(__dirname, '../Views', '/recipe.html'));
 });
 
+app.get('/reset-password', (req, res) => {
+  res.sendFile(path.join(__dirname, '../Views', '/reset-password.html'));
+})
+
 
 // Route for user registration
 app.post('/register', (req, res) => {
@@ -234,21 +238,92 @@ app.post('/resetpassword', (req, res) => {
       }
   });
 
-  let mailOptions = {
-      from: 'reseptisovellus@gmail.com',
-      to: email,
-      subject: 'Salasanan palautus',
-      text: 'Klikkaa tätä linkkiä palauttaaksesi salasanasi: http://example.com/resetpassword'
-  };
+  // Check if the user exists in the database
+  db.query('SELECT * FROM mydb.käyttäjä WHERE Sähköposti_sähköposti = ?', [email], (error, results) => {
+    if (error) {
+      console.error('Error retrieving user:', error);
+      return res.status(500).send('Internal server error');
+    }
 
-  transporter.sendMail(mailOptions, (error, info) => {
+    if (results.length === 0) {
+      return res.status(404).send('User not found');
+    }
+
+    // Generate a unique reset token
+    const token = crypto.randomBytes(20).toString('hex');
+
+    // Store the token in the database
+    db.query('INSERT INTO password_reset_tokens (email, token) VALUES (?, ?)', [email, token], (error) => {
       if (error) {
-          console.log(error);
-          res.status(500).send("Virhe salasanan palautuksessa.");
-      } else {
-          console.log('Email sent: ' + info.response);
-          res.status(200).send("Salasanan palautuslinkki lähetettiin sähköpostiisi.");
+        console.error('Error storing reset token:', error);
+        return res.status(500).send('Internal server error');
       }
+
+      // Send the reset password email with the token
+      const resetLink = `http://localhost:3000/reset-password?token=${token}`;
+
+      let mailOptions = {
+          from: 'reseptisovellus@gmail.com',
+          to: email,
+          subject: 'Salasanan palautus',
+          text: resetLink
+      };
+
+      transporter.sendMail(mailOptions, (error, info) => {
+          if (error) {
+              console.log(error);
+              res.status(500).send("Virhe salasanan palautuksessa.");
+          } else {
+              console.log('Email sent: ' + info.response);
+              res.status(200).send("Salasanan palautuslinkki lähetettiin sähköpostiisi.");
+          }
+      });
+    });
+  });
+});
+
+// Endpoint for resetting password
+app.post('/reset-password', (req, res) => {
+  const { token, newPassword } = req.body;
+
+  // Check if the token exists in the database
+  db.query('SELECT email FROM password_reset_tokens WHERE token = ?', [token], (error, results) => {
+    if (error) {
+      console.error('Error checking reset token:', error);
+      return res.status(500).send('Internal server error');
+    }
+
+    if (results.length === 0) {
+      return res.status(400).send('Invalid reset token');
+    }
+
+    const email = results[0].email;
+    console.log(email);
+    console.log(newPassword);
+    // Hash the password
+    bcrypt.hash(newPassword, 10, (err, newHashedPassword) => {
+      if (err) {
+        console.error('Error hashing password:', err);
+      }
+    
+
+      // Update the user's password in the database
+      db.query('UPDATE mydb.käyttäjä SET salasana = ? WHERE Sähköposti_sähköposti = ?', [newHashedPassword, email], (error) => {
+        if (error) {
+          console.error('Error updating password:', error);
+          return res.status(500).send('Internal server error');
+        }
+
+        // Delete the reset token from the database
+        db.query('DELETE FROM password_reset_tokens WHERE token = ?', [token], (error) => {
+          if (error) {
+            console.error('Error deleting reset token:', error);
+          }
+        });
+
+        res.status(200).send('Password reset successful');
+      });
+    });
   });
 });
 
