@@ -517,6 +517,70 @@ app.post('/resepti', (req, res) => {
 });
 */
 
+// Oletetaan, että käyttäjän id on tallennettu istuntoon
+app.get('/tarkista_admin', (req, res) => {
+  const userId = req.session.userId; // Olettaen, että käyttäjän id on tallennettu istuntoon
+
+  if (!userId) {
+    res.status(401).json({ error: 'Käyttäjä ei ole kirjautunut sisään' });
+    return;
+  }
+
+  // Tarkista, onko käyttäjä admin
+  const query = 'SELECT isAdmin FROM Käyttäjä WHERE idKäyttäjä = ?';
+  db.query(query, [userId], (err, results) => {
+    if (err) {
+      console.error('Virhe tarkistaessa käyttäjän admin-oikeuksia:', err);
+      res.status(500).json({ error: 'Virhe tietokantahaussa' });
+      return;
+    }
+
+    if (results.length === 0) {
+      res.status(404).json({ error: 'Käyttäjää ei löydy' });
+      return;
+    }
+
+    const isAdmin = results[0].isAdmin === 1; // Olettaen, että isAdmin on 1 jos käyttäjä on admin, muuten 0
+    res.json({ isAdmin });
+  });
+});
+
+
+// Backend: Lisää tarvittavat käsittelijät
+app.get('/hae_kayttajat', (req, res) => {
+  const query = 'SELECT idKäyttäjä, nimimerkki FROM Käyttäjä';
+    db.query(query, (err, results) => {
+        if (err) {
+            console.error('Virhe käyttäjien hakemisessa:', err);
+            res.status(500).json({ error: 'Virhe tietokantahaussa' });
+            return;
+        }
+
+        // Lähetä käyttäjätietojen JSON-muotoinen vastaus
+        res.json(results);
+    });
+});
+
+app.delete('/poista_kayttaja/:userId', (req, res) => {
+  const userId = req.params.userId;
+
+  // Suorita tietokantakysely käyttäjän poistamiseksi
+  const query = 'DELETE FROM Käyttäjä WHERE idKäyttäjä = ?';
+  db.query(query, [userId], (err, result) => {
+      if (err) {
+          console.error('Virhe käyttäjän poistamisessa:', err);
+          res.status(500).json({ error: 'Virhe tietokantatoiminnossa' });
+          return;
+      }
+
+      // Käyttäjä on poistettu onnistuneesti
+      res.status(204).end(); // Palautetaan 204 No Content -statuskoodi
+  });
+});
+
+
+
+
 // Reseptin haku tietokannasta
 app.get('/resepti', (req, res) => {
   const query = 'SELECT * FROM resepti ORDER BY idResepti DESC';
