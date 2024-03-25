@@ -468,7 +468,7 @@ app.put('/recipes/:id', (req, res) => {
   const { nimi, ainesosat, valmistuskuvaus } = req.body;
 
   if (!userId) {
-    return res.status(401).send('Kirjautuminen vaaditaan.');
+    return res.status(401).json({ error: 'Kirjautuminen vaaditaan.' });
   }
 
   // Tarkista ensin, että käyttäjä on reseptin luoja
@@ -476,20 +476,20 @@ app.put('/recipes/:id', (req, res) => {
   db.query(checkQuery, [recipeId], (err, results) => {
     if (err) {
       console.error('Tietokantavirhe:', err);
-      return res.status(500).send('Palvelinvirhe.');
+      return res.status(500).json({ error: 'Palvelinvirhe.' });
     }
     if (results.length === 0 || results[0].Käyttäjä_idKäyttäjä !== userId) {
-      return res.status(403).send('Ei oikeutta muokata reseptiä.');
+      return res.status(403).json({ error: 'Ei oikeutta muokata reseptiä.' });
     }
 
     // Jos käyttäjällä on oikeudet, päivitä resepti
     const updateQuery = 'UPDATE mydb.Resepti SET nimi = ?, ainesosat = ?, valmistuskuvaus = ? WHERE idResepti = ?';
-    db.query(updateQuery, [nimi, JSON.stringify(ainesosat), JSON.stringify(valmistuskuvaus), recipeId], (updateErr, updateResults) => {
+    db.query(updateQuery, [nimi, JSON.stringify(ainesosat), valmistuskuvaus, recipeId], (updateErr, updateResults) => {
       if (updateErr) {
         console.error('Muokkausvirhe:', updateErr);
-        return res.status(500).send('Muokkaus epäonnistui.');
+        return res.status(500).json({ error: 'Muokkaus epäonnistui.' });
       }
-      res.send('Resepti päivitetty onnistuneesti.');
+      res.json({ message: 'Resepti päivitetty onnistuneesti.' });
     });
   });
 });

@@ -334,7 +334,7 @@
 		},
 		body: JSON.stringify({
 			nimi: newNimi,
-			ainesosat: newAinesosat,
+			ainesosat: newAinesosat.map(ainesosa => ainesosa.trim()),
 			valmistuskuvaus: newValmistusohje.join('. ')
 		})
 	  })
@@ -345,7 +345,9 @@
 		return response.json();
 	  })
 	  .then(data => {
-		alert('Resepti päivitetty onnistuneesti!');
+		// alert('Resepti päivitetty onnistuneesti!');
+		alert(data.message);
+		document.getElementById('reseptinNimi').textContent = newNimi;
 	  })
 	  .catch(error => {
 		console.error('Virhe päivittäessä reseptiä:', error);
