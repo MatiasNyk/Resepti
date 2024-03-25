@@ -359,15 +359,26 @@ const upload = multer({
   }
 });
 
+
 app.post('/uusiResepti', upload.single('kuva'), (req, res) => {
-  const { nimi, ainesosat, valmistuskuvaus, avainsanat } = req.body;
-  const INSERT_RECIPE_QUERY = 'INSERT INTO mydb.Resepti (nimi, ainesosat, valmistuskuvaus, kuvat, avainsanat, Käyttäjä_idKäyttäjä, Käyttäjä_Sähköposti_sähköposti) VALUES (?, ?, ?, ?, ?, ?, ?)';
+  const { nimi, ainesosat, valmistuskuvaus, avainsanat, nakyvyys } = req.body;
+
+  // Muunna näkyvyys tekstiarvosta booleaniksi
+  const näkyvyysBoolean = nakyvyys === 'kaikille' ? true : false;
+  console.log("Näkyvyys arvo:", nakyvyys);
+
+
+  // Määrittele tietokantakysely
+  const INSERT_RECIPE_QUERY = 'INSERT INTO mydb.Resepti (nimi, ainesosat, valmistuskuvaus, kuvat, avainsanat, nakyvyys, Käyttäjä_idKäyttäjä, Käyttäjä_Sähköposti_sähköposti) VALUES (?, ?, ?, ?, ?, ?, ?, ?)';
+
   const userId = req.session.userId;
   const userEmail = req.session.userEmail;
+
   // Get file path of uploaded image (multer adds 'file' or 'files' object to the request)
   const kuvaPath = req.file ? req.file.path : null;
 
-  db.query(INSERT_RECIPE_QUERY, [nimi, ainesosat, valmistuskuvaus, kuvaPath, avainsanat, userId, userEmail], (err, result) => {
+  // Suorita tietokantakysely
+  db.query(INSERT_RECIPE_QUERY, [nimi, ainesosat, valmistuskuvaus, kuvaPath, avainsanat, näkyvyysBoolean, userId, userEmail], (err, result) => {
     if (err) {
       console.error('Error creating recipe:', err);
       return res.status(500).send('Error creating recipe');
@@ -375,6 +386,7 @@ app.post('/uusiResepti', upload.single('kuva'), (req, res) => {
     res.status(201).send('Recipe created successfully');
   });
 });
+
 
 // Search route and handling
 app.get('/search', (req, res) => {
