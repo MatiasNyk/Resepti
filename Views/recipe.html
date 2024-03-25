@@ -388,7 +388,7 @@ $(document).ready(function() {
 		body: JSON.stringify({
 			nimi: newNimi,
 			ainesosat: newAinesosat.map(ainesosa => ainesosa.trim()),
-			valmistuskuvaus: newValmistusohje.join('. ')
+			valmistuskuvaus: newValmistusohje
 		})
 	  })
 	  .then(response => {
