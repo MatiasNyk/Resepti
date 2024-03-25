@@ -443,6 +443,46 @@ app.delete('/recipes/:id', (req, res) => {
   });
 });
 
+// Esimerkki käyttäjän omien reseptien hakemisesta tietokannasta
+app.get('/kayttajan_omatreseptit', (req, res) => {
+  const userId = req.session.userId; // Oletetaan, että käyttäjän id tallennetaan istuntoon
+
+  if (!userId) {
+    res.status(401).json({ error: 'Käyttäjä ei ole kirjautunut sisään' });
+    return;
+  }
+
+  const query = 'SELECT nimi FROM resepti WHERE Käyttäjä_idKäyttäjä = ?'; // Kysely vain nimen hakemiseksi
+  db.query(query, [userId], (err, results) => {
+    if (err) {
+      console.error('Virhe haettaessa käyttäjän omia reseptejä:', err);
+      res.status(500).json({ error: 'Virhe tietokantahaussa' });
+      return;
+    }
+    res.json(results); // Palautetaan käyttäjän omat reseptit nimet JSON-muodossa
+  });
+});
+
+app.get('/kayttajan_suosikkireseptit', (req, res) => {
+  const userId = req.session.user_id; // Olettaen, että käyttäjän id on tallennettu istuntoon
+
+  if (!userId) {
+    res.status(401).json({ error: 'Käyttäjä ei ole kirjautunut sisään' });
+    return;
+  }
+
+  const query = 'SELECT resepti.nimi, suosikit.recipe_id FROM suosikit INNER JOIN resepti ON suosikit.recipe_id = resepti.idResepti WHERE suosikit.user_id = ?';
+  db.query(query, [userId], (err, results) => {
+    if (err) {
+      console.error('Virhe haettaessa käyttäjän suosikkireseptejä:', err);
+      res.status(500).json({ error: 'Virhe tietokantahaussa' });
+      return;
+    }
+    res.json(results);
+  });
+});
+
+
 // Reseptin haku tietokannasta uusimpien reseptien osalta
 app.get('/reseptituusin', (req, res) => {
   const query = 'SELECT * FROM resepti ORDER BY idResepti DESC LIMIT 2';

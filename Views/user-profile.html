@@ -89,15 +89,14 @@
 		<!-- Two-column layout for Omat reseptit and Suosikkireseptit -->
 		<div class="row mt-4">
 
+			
 			<!-- Omat reseptit (Left column) -->
 			<div class="col-md-6">
 				<section id="omatReseptit">
 					<h3 class="mb-2">Omat reseptit</h3>
 					<!-- Your content for "Omat reseptit" goes here -->
 					<ul>
-						<li><a href="#" class="recipe-link">Herkullinen pasta</a></li>
-						<li><a href="#" class="recipe-link">Kesäinen salaatti</a></li>
-						<!-- Add more recipes as needed -->
+						
 					</ul>
 				</section>
 			</div>
@@ -108,13 +107,7 @@
 					<h3 class="mb-2">Suosikkireseptit</h3>
 					<!-- Your content for "Suosikkireseptit" goes here -->
 					<ul>
-						<li>
-							<a href="#" class="recipe-link">Herkullinen keitto</a>
-						</li>
-						<li>
-							<a href="#" class="recipe-link">Rapea pizza</a>
-						</li>
-						<!-- Add more favorite recipes as needed -->
+						
 					</ul>
 				</section>
 			</div>
@@ -228,6 +221,44 @@
 		function peruuta() {
 			document.getElementById('reseptiLomake').style.display = 'none';
 		}
+
+		fetch('/kayttajan_omatreseptit')
+  .then(response => response.json())
+  .then(reseptit => {
+    const omatReseptitList = document.querySelector('#omatReseptit ul');
+    omatReseptitList.innerHTML = ''; // Tyhjennetään lista ennen kuin lisätään uudet reseptit
+
+    reseptit.forEach(resepti => {
+      const listItem = document.createElement('li');
+      const link = document.createElement('a');
+      link.textContent = resepti.nimi;
+      link.href = `recipe.html?id=${resepti.idResepti}`; // Muokattu linkin href
+      link.classList.add('recipe-link');
+      listItem.appendChild(link);
+      omatReseptitList.appendChild(listItem);
+    });
+  })
+  .catch(error => console.error('Virhe ladattaessa omia reseptejä:', error));
+
+  fetch('/kayttajan_suosikkireseptit')
+  .then(response => response.json())
+  .then(suosikkireseptit => {
+    const suosikkireseptitList = document.getElementById('suosikkireseptit');
+    suosikkireseptitList.innerHTML = ''; // Tyhjennetään lista ennen kuin lisätään uudet suosikkireseptit
+
+    suosikkireseptit.forEach(resepti => {
+      const listItem = document.createElement('li');
+      const link = document.createElement('a');
+      link.textContent = resepti.nimi;
+      link.href = `recipe.html?id=${resepti.recipe_id}`;
+      link.classList.add('recipe-link');
+      listItem.appendChild(link);
+      suosikkireseptitList.appendChild(listItem);
+    });
+  })
+  .catch(error => console.error('Virhe ladattaessa suosikkireseptejä:', error));
+
+
 	</script>
 
 
