@@ -251,8 +251,8 @@
         // Display recipe details on the page
         const recipeDetailsDiv = document.getElementById('recipeDetails');
 
-		const parsedAinesosat = JSON.parse(recipe.ainesosat);
-		const parsedValmistuskuvaus = JSON.parse(recipe.valmistuskuvaus);
+		// const parsedAinesosat = JSON.parse(recipe.ainesosat);
+		// const parsedValmistuskuvaus = JSON.parse(recipe.valmistuskuvaus);
 
         recipeDetailsDiv.innerHTML = `
 		<div class="container mt-4">
@@ -264,13 +264,13 @@
 				<div class="col-md-6">
           			<h3 class="mt-4">Ainesosat:</h3>
 					<ul id="ainesosa-lista">
-						${parsedAinesosat.map(ainesosa => `<li>${ainesosa}</li>`).join('')}
+						${recipe.ainesosat.split(',').map(ainesosa => `<li>${ainesosa.trim()}</li>`).join('')}
 					</ul>
 				<div>
 				<div class="col-md-6">
           			<h3 class="mt-4">Valmistuskuvaus:</h3>
 					<ol id="valmistusohje-lista">
-						${parsedValmistuskuvaus.map(valmistusohje => `<li>${valmistusohje}</li>`).join('')}
+						${recipe.valmistuskuvaus.split('.').map(valmistusohje => `<li>${valmistusohje.trim()}</li>`).join('')}
 					</ol>
 				</div>
 			</div>
@@ -283,8 +283,8 @@
       });
 	});
 
-	// ${recipe.ainesosat.split(',').map(ainesosa => `<li>${ainesosa.trim()}</li>`).join('')}
-	// ${recipe.valmistuskuvaus.split('.').map(valmistusohje => `<li>${valmistusohje.trim()}</li>`).join('')}
+	// ${parsedAinesosat.map(ainesosa => `<li>${ainesosa}</li>`).join('')}
+	// ${parsedValmistuskuvaus.map(valmistusohje => `<li>${valmistusohje}</li>`).join('')}
 
 </script>
 
