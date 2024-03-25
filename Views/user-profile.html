@@ -89,15 +89,14 @@
 		<!-- Two-column layout for Omat reseptit and Suosikkireseptit -->
 		<div class="row mt-4">
 
+			
 			<!-- Omat reseptit (Left column) -->
 			<div class="col-md-6">
 				<section id="omatReseptit">
 					<h3 class="mb-2">Omat reseptit</h3>
 					<!-- Your content for "Omat reseptit" goes here -->
 					<ul>
-						<li><a href="#" class="recipe-link">Herkullinen pasta</a></li>
-						<li><a href="#" class="recipe-link">Kesäinen salaatti</a></li>
-						<!-- Add more recipes as needed -->
+						
 					</ul>
 				</section>
 			</div>
@@ -108,18 +107,19 @@
 					<h3 class="mb-2">Suosikkireseptit</h3>
 					<!-- Your content for "Suosikkireseptit" goes here -->
 					<ul>
-						<li>
-							<a href="#" class="recipe-link">Herkullinen keitto</a>
-						</li>
-						<li>
-							<a href="#" class="recipe-link">Rapea pizza</a>
-						</li>
-						<!-- Add more favorite recipes as needed -->
+						
 					</ul>
 				</section>
 			</div>
 
 		</div>
+
+		<!-- Käyttäjien lista -->
+<div id="kayttajat" style="display: none;">
+    <h3>Sovelluksen käyttäjät</h3>
+    <ul id="kayttajat-lista"></ul>
+</div>
+
 
 		<div class="container mt-3 mb-4">
 			<!-- Nappi avaa uuden reseptin lisäyslomakkeen -->
@@ -228,6 +228,115 @@
 		function peruuta() {
 			document.getElementById('reseptiLomake').style.display = 'none';
 		}
+
+		fetch('/kayttajan_omatreseptit')
+  .then(response => response.json())
+  .then(reseptit => {
+    const omatReseptitList = document.querySelector('#omatReseptit ul');
+    omatReseptitList.innerHTML = ''; // Tyhjennetään lista ennen kuin lisätään uudet reseptit
+
+    reseptit.forEach(resepti => {
+      const listItem = document.createElement('li');
+      const link = document.createElement('a');
+      link.textContent = resepti.nimi;
+      link.href = `recipe.html?id=${resepti.idResepti}`; // Muokattu linkin href
+      link.classList.add('recipe-link');
+      listItem.appendChild(link);
+      omatReseptitList.appendChild(listItem);
+    });
+  })
+  .catch(error => console.error('Virhe ladattaessa omia reseptejä:', error));
+
+  fetch('/kayttajan_suosikkireseptit')
+  .then(response => response.json())
+  .then(suosikkireseptit => {
+    const suosikkireseptitList = document.querySelector('#suosikkireseptit ul');
+    suosikkireseptitList.innerHTML = ''; // Tyhjennetään lista ennen kuin lisätään uudet suosikkireseptit
+
+    suosikkireseptit.forEach(resepti => {
+      const listItem = document.createElement('li');
+      const link = document.createElement('a');
+      link.textContent = resepti.nimi;
+      link.href = `recipe.html?id=${resepti.recipe_id}`;
+      link.classList.add('recipe-link');
+      listItem.appendChild(link);
+      suosikkireseptitList.appendChild(listItem);
+    });
+  })
+  .catch(error => console.error('Virhe ladattaessa suosikkireseptejä:', error));
+
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Tarkista, onko käyttäjä admin
+    fetch('/tarkista_admin')
+    .then(response => response.json())
+    .then(data => {
+        const isAdmin = data.isAdmin;
+
+        if (isAdmin) {
+            // Jos käyttäjä on admin, hae ja näytä käyttäjät
+            haeJaPaivitaKayttajat();
+        } else {
+            console.log('Käyttäjä ei ole admin, käyttäjälistaa ei näytetä.');
+        }
+    })
+    .catch(error => console.error('Virhe käyttäjän admin-tietojen tarkistamisessa:', error));
+});
+
+// Frontend: Hae ja päivitä käyttäjät
+function haeJaPaivitaKayttajat() {
+    fetch('/hae_kayttajat')
+    .then(response => response.json())
+    .then(kayttajat => {
+        const kayttajatLista = document.getElementById('kayttajat-lista');
+        kayttajatLista.innerHTML = ''; // Tyhjennä lista ennen päivitystä
+
+        kayttajat.forEach(kayttaja => {
+            const listItem = document.createElement('li');
+
+            // Luo poista-nappi ja lisää siihen Bootstrap-tyylit
+            const poistaButton = document.createElement('button');
+            poistaButton.textContent = 'Poista';
+            poistaButton.classList.add('btn', 'btn-danger', 'btn-sm', 'ms-2');
+            poistaButton.addEventListener('click', () => poistaKayttaja(kayttaja.idKäyttäjä)); // Lisätään tapahtumankäsittelijä napille
+
+            listItem.textContent = kayttaja.nimimerkki;
+            listItem.appendChild(poistaButton);
+            listItem.classList.add('mb-2'); // Lisätään Bootstrap-marginaali alareunaan
+            kayttajatLista.appendChild(listItem);
+        });
+
+        // Näytä käyttäjien lista
+        document.getElementById('kayttajat').style.display = 'block';
+    })
+    .catch(error => console.error('Virhe käyttäjien hakemisessa:', error));
+}
+
+// Frontend: Poista käyttäjä
+function poistaKayttaja(userId) {
+    if (!confirm('Haluatko varmasti poistaa tämän käyttäjän?')) {
+        return; // Käyttäjä perui poistotoiminnon
+    }
+
+    fetch(`/poista_kayttaja/${userId}`, {
+        method: 'DELETE'
+    })
+    .then(response => {
+        if (response.ok) {
+            // Käyttäjä on poistettu onnistuneesti
+            // Päivitetään käyttäjälista
+            haeJaPaivitaKayttajat();
+        } else {
+            // Jotain meni pieleen poistettaessa käyttäjää
+            console.error('Käyttäjän poisto epäonnistui');
+        }
+    })
+    .catch(error => console.error('Virhe käyttäjän poistamisessa:', error));
+}
+
+
+
+
 	</script>
 
 

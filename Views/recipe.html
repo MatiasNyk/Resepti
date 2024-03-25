@@ -186,6 +186,8 @@
     const urlParams = new URLSearchParams(window.location.search);
     const recipeId = urlParams.get('id');
 
+	document.getElementById('recipeIdInput').value = recipeId;
+
     // Fetch recipe details using recipeId
     fetch(`/recipes/${recipeId}`)
       .then(response => response.json())
@@ -207,7 +209,7 @@
 				<div>
 				<div class="col-md-6">
           			<h3 class="mt-4">Valmistuskuvaus:</h3>
-					<ol id=valmistusohje-lista">
+					<ol id="valmistusohje-lista">
 						${recipe.valmistuskuvaus.split('.').map(valmistusohje => `<li>${valmistusohje.trim()}</li>`).join('')}
 					</ol>
 				</div>
@@ -220,7 +222,7 @@
         console.error('Error fetching recipe details:', error);
       });
 	});
-	  document.getElementById('recipeIdInput').value = recipeId;
+
 </script>
 
 
@@ -275,8 +277,13 @@
     document.getElementById('tekijaNimimerkki').innerText = nimimerkki;
   }
 
+  document.addEventListener('DOMContentLoaded', haeTekija);
+
   // Kutsutaan funktiota sivun latautuessa
   haeTekija();
+
+  const recipeId = document.getElementById('recipeIdInput').value;
+
 	// Funktio, joka avaa reseptin tiedot muokattaviksi
 	function muokkaaReseptia() {
 	  // Piilotetaan normaali näkymä ja näytetään muokkauslomake
@@ -290,6 +297,7 @@
 
 	// Funktio, joka tallentaa muutokset
 	function tallennaMuutokset() {
+
 		// Päivitä reseptin nimi
 	  var newNimi = document.getElementById('nimiInput').value;
 	  document.getElementById('nimiInput').textContent = newNimi;
@@ -317,6 +325,33 @@
 
 	  // Tallenna muutokset (esim. AJAX-kutsu palvelimelle)
 
+	  const recipeId = document.getElementById('recipeIdInput').value;
+
+	  fetch(`/recipes/${recipeId}`, {
+		method: 'PUT',
+		headers: {
+			'Content-Type': 'application/json',
+		},
+		body: JSON.stringify({
+			nimi: newNimi,
+			ainesosat: newAinesosat,
+			valmistuskuvaus: newValmistusohje.join('. ')
+		})
+	  })
+	  .then(response => {
+		if (!response.ok) {
+			throw new Error('Network response was not ok');
+		}
+		return response.json();
+	  })
+	  .then(data => {
+		alert('Resepti päivitetty onnistuneesti!');
+	  })
+	  .catch(error => {
+		console.error('Virhe päivittäessä reseptiä:', error);
+		alert('Virhe päivittäessä reseptiä. Yritä uudelleen.');
+	  });
+
 	  // Piilotetaan muokkauslomake ja näytetään päivitetyt tiedot
 
 	  document.getElementById('muokkauslomake').style.display = 'none';
@@ -343,6 +378,30 @@
 
 	// Funktio, joka poistaa reseptin tiedot tietokannasta
 	function poistaResepti() {
+		const recipeId = document.getElementById('recipeIdInput').value;
+
+		if (!confirm('Oletko varma, että haluat poistaa tämän reseptin?')) {
+			return; // Jos käyttäjä ei vahvista, lopetetaan toiminto
+		}
+
+		// Tee DELETE-pyyntö reseptin poistamiseksi
+		fetch(`/recipes/${recipeId}`, {
+			method: 'DELETE'
+		})
+		.then(response => {
+			if (!response.ok) {
+				throw new Error('Network response was not ok');
+			}
+			return response.text();
+		})
+		.then(() => {
+			alert('Resepti poistettu onnistuneesti.');
+			// window.location.href = '/';
+		})
+		.catch(error => {
+			console.error('Virhe poistaessa reseptiä.', error);
+			alert('Virhe poistaessa reseptiä. Yritä uudelleen.');
+		});
 	  // Tee jotain poistaaksesi reseptin tiedot tietokannasta
 	  alert('Resepti poistettu.');
 	  // Voit tässä lisätä esimerkiksi AJAX-kutsun palvelimelle poistaaksesi reseptin tietokannasta
