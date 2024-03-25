@@ -365,8 +365,6 @@ app.post('/uusiResepti', upload.single('kuva'), (req, res) => {
 
   // Muunna näkyvyys tekstiarvosta booleaniksi
   const näkyvyysBoolean = nakyvyys === 'kaikille' ? true : false;
-  console.log("Näkyvyys arvo:", nakyvyys);
-
 
   // Määrittele tietokantakysely
   const INSERT_RECIPE_QUERY = 'INSERT INTO mydb.Resepti (nimi, ainesosat, valmistuskuvaus, kuvat, avainsanat, nakyvyys, Käyttäjä_idKäyttäjä, Käyttäjä_Sähköposti_sähköposti) VALUES (?, ?, ?, ?, ?, ?, ?, ?)';
