@@ -76,6 +76,25 @@
     <!-- Recipe details will be displayed here -->
 </div>
 
+<div style="margin-left: 11%;">
+	<p>Arvostelujen keskiarvo: <span id="average-rating">Loading...</span></p>
+	<input type="hidden" id="ratingRecipeId" name="recipeId" value="">
+	<div class="stars" id="stars">
+		<input class="star star-1" id="star-1" type="radio" name="star" value="1">
+		<label class="star star-1" for="star-1">1</label>
+		<input class="star star-2" id="star-2" type="radio" name="star" value="2">
+		<label class="star star-2" for="star-2">2</label>
+		<input class="star star-3" id="star-3" type="radio" name="star" value="3">
+		<label class="star star-3" for="star-3">3</label>
+		<input class="star star-4" id="star-4" type="radio" name="star" value="4">
+		<label class="star star-4" for="star-4">4</label>
+		<input class="star star-5" id="star-5" type="radio" name="star" value="5">
+		<label class="star star-5" for="star-5">5</label>
+		
+	</div>
+	<button id="submit-rating">Lähetä arvostelu</button>
+</div>
+
 <!-- Reseptin tiedot --
 <div class="container mt-4">
  
@@ -180,6 +199,42 @@
 </div>
 
 <script>
+	$(document).ready(function() {
+		// Fetch recipe details based on ID from URL parameter
+		const urlParams = new URLSearchParams(window.location.search);
+		const ratingRecipe_Id = urlParams.get('id');
+	
+		document.getElementById('ratingRecipeId').value = ratingRecipe_Id;
+		// Function to fetch and display the average rating
+		function fetchAverageRating(ratingRecipe_Id) {
+			$.get(`/recipes/${ratingRecipe_Id}/rating/average`, function(data) {
+				$('#average-rating').text(data.averageRating.toFixed(1)); // Update average rating
+			});
+		}
+	
+		// Initial fetch of average rating when the page loads
+		fetchAverageRating(ratingRecipe_Id);
+		
+	
+		// Function to handle rating submission
+		$('#submit-rating').click(function() {
+			const rating = $('input[name="star"]:checked').val();
+			if (!rating) {
+				alert('Please select a rating.');
+				return;
+			}
+	
+			$.post(`/recipes/${ratingRecipe_Id}/rating`, { rating }, function() {
+				// Rating submitted successfully, fetch and display updated average rating
+				fetchAverageRating(ratingRecipe_Id);
+			}).fail(function(jqXHR, textStatus, errorThrown) {
+				alert('Failed to submit rating. Please try again.');
+			});
+		});
+	});
+	</script>
+
+<script>
 	document.addEventListener('DOMContentLoaded', function() {
 	
     // Fetch recipe details based on ID from URL parameter
@@ -187,6 +242,7 @@
     const recipeId = urlParams.get('id');
 
 	document.getElementById('recipeIdInput').value = recipeId;
+	document.getElementById('ratingRecipeId').value = recipeId;
 
     // Fetch recipe details using recipeId
     fetch(`/recipes/${recipeId}`)
