@@ -298,8 +298,7 @@ app.post('/reset-password', (req, res) => {
     }
 
     const email = results[0].email;
-    console.log(email);
-    console.log(newPassword);
+    
     // Hash the password
     bcrypt.hash(newPassword, 10, (err, newHashedPassword) => {
       if (err) {
@@ -527,7 +526,7 @@ app.get('/kayttajan_omatreseptit', (req, res) => {
     return;
   }
 
-  const query = 'SELECT nimi FROM resepti WHERE Käyttäjä_idKäyttäjä = ?'; // Kysely vain nimen hakemiseksi
+  const query = 'SELECT * FROM resepti WHERE Käyttäjä_idKäyttäjä = ?'; // Kysely vain nimen hakemiseksi
   db.query(query, [userId], (err, results) => {
     if (err) {
       console.error('Virhe haettaessa käyttäjän omia reseptejä:', err);
