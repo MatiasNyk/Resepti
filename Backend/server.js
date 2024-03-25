@@ -484,7 +484,7 @@ app.put('/recipes/:id', (req, res) => {
 
     // Jos käyttäjällä on oikeudet, päivitä resepti
     const updateQuery = 'UPDATE mydb.Resepti SET nimi = ?, ainesosat = ?, valmistuskuvaus = ? WHERE idResepti = ?';
-    db.query(updateQuery, [nimi, ainesosat, valmistuskuvaus, recipeId], (updateErr, updateResults) => {
+    db.query(updateQuery, [nimi, JSON.stringify(ainesosat), valmistuskuvaus, recipeId], (updateErr, updateResults) => {
       if (updateErr) {
         console.error('Muokkausvirhe:', updateErr);
         return res.status(500).json({ error: 'Muokkaus epäonnistui.' });
@@ -693,50 +693,6 @@ app.get('/profile', (req, res) => {
     }
     const userData = results[0];
     res.json(userData); // Send user data as JSON response
-  });
-});
-
-// Handle user-submitted ratings
-app.post('/recipes/:recipeId/rating', (req, res) => {
-  const userId = req.session.userId; // Assuming userId is sent in the request body
-  const recipeId = req.params.recipeId;
-  const ratingValue = req.body.rating; // Assuming rating value is sent in the request body
-  if (!userId) {
-    res.status(401).json({ error: 'Käyttäjä ei ole kirjautunut sisään' });
-    return;
-  }
-  
-  // Validate rating data
-  if (isNaN(ratingValue) || ratingValue < 1 || ratingValue > 5) {
-    return res.status(400).json({ error: 'Invalid rating value' });
-  }
-
-  // Insert or update rating data in the database
-  const sql = `
-    INSERT INTO mydb.arvostelut (user_id, recipe_id, arvostelu)
-    VALUES (?, ?, ?)
-    ON DUPLICATE KEY UPDATE arvostelu = ?`;
-  const values = [userId, recipeId, ratingValue, ratingValue];
-  db.query(sql, values, (err, result) => {
-    if (err) {
-      console.error('Error saving rating:', err);
-      return res.status(500).json({ error: 'Failed to save rating' });
-    }
-    res.status(201).json({ message: 'Rating saved successfully' });
-  });
-});
-
-// Calculate and return the average rating for a recipe
-app.get('/recipes/:recipeId/rating/average', (req, res) => {
-  const recipeId = req.params.recipeId;
-  const sql = 'SELECT AVG(arvostelu) AS averageRating FROM mydb.arvostelut WHERE recipe_id = ?';
-  db.query(sql, [recipeId], (err, results) => {
-    if (err) {
-      console.error('Error retrieving average rating:', err);
-      return res.status(500).json({ error: 'Failed to retrieve average rating' });
-    }
-    const averageRating = results[0].averageRating || 0;
-    res.json({ averageRating });
   });
 });
 
