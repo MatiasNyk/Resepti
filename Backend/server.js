@@ -99,12 +99,9 @@ app.get('/reset-password', (req, res) => {
 
 // Route for user registration
 app.post('/register', (req, res) => {
-    const { signupEmail, signupName, signupUsername, signupPassword, isAdmin } = req.body;
-    const isAdminBoolean = isAdmin === 'on';
-    const isAdminFinal = isAdmin === null ? false : isAdminBoolean;
+    const { signupEmail, signupName, signupUsername, signupPassword } = req.body;
     const SELECT_USER_QUERY = 'SELECT * FROM mydb.Käyttäjä WHERE nimimerkki = ?';
-    const INSERT_USER_QUERY = 'INSERT INTO mydb.Käyttäjä (nimi, nimimerkki, salasana, Sähköposti_sähköposti, isAdmin) VALUES (?, ?, ?, ?, ?)';
-    //console.log(isAdmin);
+    const INSERT_USER_QUERY = 'INSERT INTO mydb.Käyttäjä (nimi, nimimerkki, salasana, Sähköposti_sähköposti) VALUES (?, ?, ?, ?)';
     // Check if the username already exists
     db.query(SELECT_USER_QUERY, [signupUsername], (err, results) => {
       if (err) {
@@ -131,7 +128,7 @@ app.post('/register', (req, res) => {
             }
         
             // Insert the new user into the database
-            db.query(INSERT_USER_QUERY, [signupName, signupUsername, hashedPassword, signupEmail, isAdminFinal], (insertErr) => {
+            db.query(INSERT_USER_QUERY, [signupName, signupUsername, hashedPassword, signupEmail], (insertErr) => {
               if (insertErr) {
                 console.error('Error registering user:', insertErr);
                 return res.status(500).send('Error registering user');
