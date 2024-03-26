@@ -503,7 +503,7 @@ app.put('/recipes/:id', (req, res) => {
 
     // Jos käyttäjällä on oikeudet, päivitä resepti
     const updateQuery = 'UPDATE mydb.Resepti SET nimi = ?, ainesosat = ?, valmistuskuvaus = ? WHERE idResepti = ?';
-    db.query(updateQuery, [nimi, JSON.stringify(ainesosat), JSON.stringify(valmistuskuvaus), recipeId], (updateErr, updateResults) => {
+    db.query(updateQuery, [nimi, JSON.stringify(ainesosat), valmistuskuvaus, recipeId], (updateErr, updateResults) => {
       if (updateErr) {
         console.error('Muokkausvirhe:', updateErr);
         return res.status(500).json({ error: 'Muokkaus epäonnistui.' });
