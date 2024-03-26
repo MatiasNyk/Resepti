@@ -40,8 +40,8 @@ db.connect(err => {
 // Middleware for parsing application/x-www-form-urlencoded
 app.use(bodyParser.urlencoded({ extended: false }));
 
-// Middleware to parse JSON requests
-app.use(express.json());
+// Tämä mahdollistaa kuvien näyttämisen
+app.use(express.static('kuvat'));
 
 app.use(session({
   secret: randomString, // Change this to a long, random string
