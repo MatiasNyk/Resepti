@@ -408,7 +408,28 @@ app.post('/uusiResepti', upload.single('kuva'), (req, res) => {
   });
 });
 
+// Search route and handling
+app.get('/search', (req, res) => {
+  const query = req.query.q;
+  if (!query) {
+    res.status(400).json({ error: 'Missing search query' });
+    return;
+  }
 
+  const visibilityCondition = req.session.userId ? '' : 'AND nakyvyys = true';
+  const sql = `SELECT * FROM mydb.Resepti WHERE (nimi LIKE '%${query}%' OR ainesosat LIKE '%${query}%' OR avainsanat LIKE '%${query}%') ${visibilityCondition}`;
+
+  db.query(sql, (err, results) => {
+    if (err) {
+      console.error('Error executing SQL query:', err);
+      res.status(500).json({ error: 'Internal server error' });
+      return;
+    }
+    res.json(results);
+  });
+});
+
+/*
 // Search route and handling
 app.get('/search', (req, res) => {
   const query = req.query.q;
@@ -426,7 +447,7 @@ app.get('/search', (req, res) => {
     }
     res.json(results);
   });
-});
+});*/
 
 // Route to fetch recipe details based on ID
 app.get('/recipes/:id', (req, res) => {
@@ -590,7 +611,23 @@ app.get('/kayttajan_suosikkireseptit', (req, res) => {
   });
 });
 
+// Reseptin haku tietokannasta uusimpien reseptien osalta
+app.get('/reseptituusin', (req, res) => {
+  const query = req.session.userId ?
+    'SELECT * FROM resepti ORDER BY idResepti DESC LIMIT 2' :
+    'SELECT * FROM resepti WHERE nakyvyys = true ORDER BY idResepti DESC LIMIT 2';
+  
+  db.query(query, (err, results) => {
+    if (err) {
+      console.error('Virhe haettaessa uusimpia reseptejä:', err);
+      res.status(500).send('Virhe tietokantahaussa');
+      return;
+    }
+    res.json(results);
+  });
+});
 
+/*
 // Reseptin haku tietokannasta uusimpien reseptien osalta
 app.get('/reseptituusin', (req, res) => {
   const query = 'SELECT * FROM resepti ORDER BY idResepti DESC LIMIT 2';
@@ -602,7 +639,7 @@ app.get('/reseptituusin', (req, res) => {
     }
     res.json(results);
   })
-})
+})*/
 
 
 // Reseptin lisääminen tietokantaan
@@ -688,8 +725,24 @@ app.delete('/poista_kayttaja/:userId', (req, res) => {
 });
 
 
+// Reseptin haku tietokannasta
+app.get('/resepti', (req, res) => {
+  const query = req.session.userId ? 
+    'SELECT * FROM resepti ORDER BY idResepti DESC' : 
+    'SELECT * FROM resepti WHERE nakyvyys = true ORDER BY idResepti DESC';
+  
+  db.query(query, (err, results) => {
+    if (err) {
+      console.error('Virhe haettaessa reseptejä:', err);
+      res.status(500).send('Virhe tietokantahaussa');
+      return;
+    }
+    res.json(results);
+  });
+});
 
 
+/*
 // Reseptin haku tietokannasta
 app.get('/resepti', (req, res) => {
   const query = 'SELECT * FROM resepti ORDER BY idResepti DESC';
@@ -701,7 +754,7 @@ app.get('/resepti', (req, res) => {
     }
     res.json(results);
   })
-})
+})*/
 
 // Route to access user profile
 app.get('/profile', (req, res) => { 
