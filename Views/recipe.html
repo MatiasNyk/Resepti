@@ -377,7 +377,7 @@
 	  });
 
 	  	// Päivitä valmistusohjeet
-	  const newValmistusohje = document.getElementById('valmistusohjeInput').value.split('. ').map(item => item.trim());
+	  const newValmistusohje = document.getElementById('valmistusohjeInput').value.split('. ').map(valmistusohje => valmistusohje.trim());
 	  const valmistusohjeLista = document.getElementById('valmistusohjeInput');
 	  valmistusohjeLista.innerHTML = ''; // Tyhjennä nykyiset ohjeet
 	  newValmistusohje.forEach(valmistusohje => {
@@ -398,7 +398,7 @@
 		body: JSON.stringify({
 			nimi: newNimi,
 			ainesosat: JSON.stringify(newAinesosat),
-			valmistuskuvaus: JSON.stringify(newValmistusohje)
+			valmistuskuvaus: JSON.stringify(newValmistusohje),
 		})
 	  })
 	  .then(response => {
