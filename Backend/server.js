@@ -6,6 +6,7 @@ const bcrypt = require('bcrypt');
 const multer = require('multer');
 const session = require('express-session');
 const nodemailer = require('nodemailer');
+const fs = require('fs');
 //ei toimi const userRoutes = require('./routes/user');
 
 const crypto = require('crypto');
@@ -368,7 +369,7 @@ app.post('/favorites-remove', (req, res) => {
 
 
 // Set up multer middleware
-const upload = multer({
+/*const upload = multer({
   dest: 'uploads/', // Destination directory for uploaded files
   limits: {
     fileSize: 1024 * 1024 * 5 // 5 MB limit for file size
@@ -380,7 +381,17 @@ const upload = multer({
     }
     cb(null, true);
   }
-});
+});*/
+// Define the upload directory
+const uploadDirectory = 'kuvat/uploads';
+
+// Create the uploads directory if it doesn't exist
+if (!fs.existsSync(uploadDirectory)) {
+  fs.mkdirSync(uploadDirectory, { recursive: true });
+}
+
+// Define Multer upload middleware without storage
+const upload = multer();
 
 // Reseptin luominen
 app.post('/uusiResepti', upload.single('kuva'), (req, res) => {
@@ -395,8 +406,30 @@ app.post('/uusiResepti', upload.single('kuva'), (req, res) => {
   const userId = req.session.userId;
   const userEmail = req.session.userEmail;
 
+  // Get the file from the request
+  const file = req.file;
+  // Check if file exists
+  if (!file) {
+    return res.status(400).send('No file uploaded');
+  }
+  try {
+    // Create the desired file path
+    const filePath = path.join(uploadDirectory, file.originalname);
+
+    // Save the file to the specified path
+    fs.writeFileSync(filePath, file.buffer);
+
+    // File saved successfully
+    console.log('File uploaded successfully');
+  } catch (err) {
+    // Handle errors
+    console.error('Error uploading file:', err);
+    //res.status(500).send('Error uploading file');
+  }
+  const savePath = 'uploads/';
+  const kuvaPath = path.join(savePath, file.originalname);
   // Get file path of uploaded image (multer adds 'file' or 'files' object to the request)
-  const kuvaPath = req.file ? req.file.path : null;
+  //const kuvaPath = req.file ? req.file.path : null;
 
   // Suorita tietokantakysely
   db.query(INSERT_RECIPE_QUERY, [nimi, ainesosat, valmistuskuvaus, kuvaPath, avainsanat, näkyvyysBoolean, userId, userEmail], (err, result) => {
