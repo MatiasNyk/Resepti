@@ -421,7 +421,7 @@
 
 		const valmistusohjeListaus = document.getElementById('valmistusohje-lista');
 		valmistusohjeListaus.innerHTML = ''; // Tyhjennä nykyiset ohjeet
-		newValmistusohje.split('. ').forEach(valmistusohje => {
+		newValmistusohje.forEach(valmistusohje => {
 			const li = document.createElement('li');
 			li.textContent = valmistusohje; // Lisää jokainen uusi ohje listaan
 			valmistusohjeListaus.appendChild(li);
