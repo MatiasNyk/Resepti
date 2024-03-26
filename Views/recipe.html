@@ -76,7 +76,7 @@
     <!-- Recipe details will be displayed here -->
 </div>
 <br>
-<div style="margin-left: 20%;">
+<div id="arvostelut" style="margin-left: 20%;">
 	<p>Arvostelujen keskiarvo: <span id="average-rating">Loading...</span></p>
 	<input type="hidden" id="ratingRecipeId" name="recipeId" value="">
 	<div class="stars" id="stars">
@@ -323,12 +323,14 @@
 		  document.getElementById('omaProfiiliLink').style.display = 'block';
 		  document.getElementById('lisaaSuosikkeihin').style.display = 'block';
 		  document.getElementById('muokkaaJaPoista').style.display = 'block';
+		  document.getElementById('arvostelut').style.display = 'block';
 		} else {
 		  document.querySelectorAll('.font-weight-bold').forEach(link => {
 			link.style.display = 'inline-block';
 		  });
 		  document.getElementById('omaProfiiliLink').style.display = 'none';
 		  document.getElementById('muokkaaJaPoista').style.display = 'none';
+		  document.getElementById('arvostelut').style.display = 'none';
 		}
 	  })
 	  .catch(error => {
