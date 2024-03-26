@@ -264,13 +264,13 @@
 				<div class="col-md-6">
           			<h3 class="mt-4">Ainesosat:</h3>
 					<ul id="ainesosa-lista">
-						${parsedAinesosat.map(ainesosa => `<li>${ainesosa}</li>`).join('')}
+						${recipe.ainesosat.split(',').map(ainesosa => `<li>${ainesosa.trim()}</li>`).join('')}
 					</ul>
 				<div>
 				<div class="col-md-6">
           			<h3 class="mt-4">Valmistuskuvaus:</h3>
 					<ol id="valmistusohje-lista">
-						${parsedValmistuskuvaus.map(valmistusohje => `<li>${valmistusohje}</li>`).join('')}
+						${recipe.valmistuskuvaus.split('.').map(valmistusohje => `<li>${valmistusohje.trim()}</li>`).join('')}
 					</ol>
 				</div>
 			</div>
@@ -283,8 +283,8 @@
       });
 	});
 
-	// ${recipe.ainesosat.split(',').map(ainesosa => `<li>${ainesosa.trim()}</li>`).join('')}
-	// ${recipe.valmistuskuvaus.split('.').map(valmistusohje => `<li>${valmistusohje.trim()}</li>`).join('')}
+	// ${parsedAinesosat.map(ainesosa => `<li>${ainesosa}</li>`).join('')}
+	// ${parsedValmistuskuvaus.map(valmistusohje => `<li>${valmistusohje}</li>`).join('')}
 
 </script>
 
@@ -377,7 +377,7 @@
 	  });
 
 	  	// Päivitä valmistusohjeet
-	  const newValmistusohje = document.getElementById('valmistusohjeInput').value.split('. ').map(valmistusohje => valmistusohje.trim());
+	  const newValmistusohje = document.getElementById('valmistusohjeInput').value.split('. ').filter(ohje => ohje.trim() !== '');
 	  const valmistusohjeLista = document.getElementById('valmistusohjeInput');
 	  valmistusohjeLista.innerHTML = ''; // Tyhjennä nykyiset ohjeet
 	  newValmistusohje.forEach(valmistusohje => {
@@ -397,8 +397,8 @@
 		},
 		body: JSON.stringify({
 			nimi: newNimi,
-			ainesosat: JSON.stringify(newAinesosat),
-			valmistuskuvaus: JSON.stringify(newValmistusohje),
+			ainesosat: newAinesosat.map(ainesosa => ainesosa.trim()),
+			valmistuskuvaus: newValmistusohje.join('. ')
 		})
 	  })
 	  .then(response => {
@@ -421,7 +421,7 @@
 
 		const valmistusohjeListaus = document.getElementById('valmistusohje-lista');
 		valmistusohjeListaus.innerHTML = ''; // Tyhjennä nykyiset ohjeet
-		newValmistusohje.forEach(valmistusohje => {
+		newValmistusohje.split('. ').forEach(valmistusohje => {
 			const li = document.createElement('li');
 			li.textContent = valmistusohje; // Lisää jokainen uusi ohje listaan
 			valmistusohjeListaus.appendChild(li);
