@@ -149,8 +149,15 @@
         <input type="hidden" name="recipeId" id="recipeIdInput" value=""> <!-- Replace 123 with the actual recipe ID -->
         <button type="submit" class="btn btn-success mt-1">Lisää suosikkeihin</button>
     </form>
-
-</div>
+	<!-- HTML for removing a recipe from favorites -->
+	<form action="/favorites-remove" method="POST">
+		<input type="hidden" name="recipeIdDelete" id="recipeIdDelete" value="">
+		<button type="submit" class="btn btn-danger">Poista suosikeista</button>
+	</form>
+	</div>
+	<div>
+		
+	</div>
 
 
   <!-- Lisää sähköpostiosoitteen lähettämistä varten -->
@@ -243,6 +250,7 @@
 
 	document.getElementById('recipeIdInput').value = recipeId;
 	document.getElementById('ratingRecipeId').value = recipeId;
+	document.getElementById('recipeIdDelete').value = recipeId;
 
     // Fetch recipe details using recipeId
     fetch(`/recipes/${recipeId}`)

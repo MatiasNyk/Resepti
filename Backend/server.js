@@ -168,11 +168,7 @@ app.post('/login', (req, res) => {
       }
 
       // Passwords match, user is authenticated
-      // You can generate a session/token here
       // Store user data in session
-      //console.log(results[0].idKäyttäjä);
-      //console.log(results[0].nimimerkki);
-      //req.session.user = { id: results[0].idKäyttäjä, username: results[0].nimimerkki };
       req.session.userId = results[0].idKäyttäjä;
       req.session.userEmail = results[0].Sähköposti_sähköposti;
       res.redirect('/user-profile.html');
@@ -202,6 +198,7 @@ app.post('/logout', (req, res) => {
   });
 });
 
+// Käyttäjän poistaminen
 app.post('/delete-account', (req, res) => {
   // Perform authentication to verify the user's identity (e.g., check session or token)
   if (!req.session.userId) {
@@ -224,6 +221,7 @@ app.post('/delete-account', (req, res) => {
   });
 });
 
+// Salasanan palauttamis -sähköpostin lähetys
 app.post('/resetpassword', (req, res) => {
   const email = req.body.email;
 
@@ -327,7 +325,6 @@ app.post('/reset-password', (req, res) => {
 app.post('/favorites', (req, res) => {
   const userId = req.session.userId;
   const recipeId = req.body.recipeId;
-  console.log(userId);
   // Insert the favorite into the database
   db.query('INSERT INTO mydb.suosikit (user_id, recipe_id) VALUES (?, ?)',
     [userId, recipeId],
@@ -338,6 +335,35 @@ app.post('/favorites', (req, res) => {
       }
       res.status(201).send('Recipe added to favorites');
     });
+});
+
+// Remove recipe from favorites
+app.post('/favorites-remove', (req, res) => {
+  const userId = req.session.userId;
+  const recipeId = req.body.recipeIdDelete;
+  
+  db.query('SELECT * FROM mydb.suosikit WHERE user_id = ? AND recipe_id = ?', [userId, recipeId], (err, result) => {
+    if (err) {
+      console.error('Error querying database:', err);
+      res.status(500).send('Error fetching recipe details');
+      return;
+    }
+
+    if (result.length === 0) {
+      res.status(404).send('Recipe not found');
+    } else {
+      // Delete the favorite from the database
+      db.query('DELETE FROM mydb.suosikit WHERE user_id = ? AND recipe_id = ?',
+        [userId, recipeId],
+        (err, result) => {
+          if (err) {
+            console.error('Error removing favorite:', err);
+            return res.status(500).send('Error removing favorite');
+          }
+          res.status(200).send('Recipe removed from favorites');
+        });
+    }
+  });  
 });
 
 
@@ -356,7 +382,7 @@ const upload = multer({
   }
 });
 
-
+// Reseptin luominen
 app.post('/uusiResepti', upload.single('kuva'), (req, res) => {
   const { nimi, ainesosat, valmistuskuvaus, avainsanat, nakyvyys } = req.body;
 
@@ -544,6 +570,7 @@ app.get('/kayttajan_omatreseptit', (req, res) => {
   });
 });
 
+// Käyttäjän suosikkireseptien haku tietokannasta
 app.get('/kayttajan_suosikkireseptit', (req, res) => {
   const userId = req.session.userId; // Olettaen, että käyttäjän id on tallennettu istuntoon
 
@@ -642,6 +669,7 @@ app.get('/hae_kayttajat', (req, res) => {
     });
 });
 
+// Adminin käyttäjän poisto
 app.delete('/poista_kayttaja/:userId', (req, res) => {
   const userId = req.params.userId;
 
