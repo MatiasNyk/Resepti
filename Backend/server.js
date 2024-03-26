@@ -40,7 +40,7 @@ db.connect(err => {
 // Middleware for parsing application/x-www-form-urlencoded
 app.use(bodyParser.urlencoded({ extended: false }));
 
-// Tämä mahdollistaa kuvien näyttämisen
+// Tämä mahdollistaa kuvien näyttämisen(Täytyy luoda "Backend"-kansioon "kuvat"-kansio, jonka sisälle täytyy luoda "uploads"-kansio. Uploads kansio on gitignoressa.)
 app.use(express.static('kuvat'));
 
 app.use(session({
