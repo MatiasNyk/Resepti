@@ -7,7 +7,7 @@ const multer = require('multer');
 const session = require('express-session');
 const nodemailer = require('nodemailer');
 const fs = require('fs');
-//ei toimi const userRoutes = require('./routes/user');
+
 
 const crypto = require('crypto');
 
@@ -50,15 +50,10 @@ app.use(session({
   saveUninitialized: true
 }));
 
-// Mount the user router
-//ei toimi app.use('/api/user', userRoutes);
 
 
-/* // Ohjaa määrittelemättömiltä sivuilta etusivulle. Toimii tuplana '/':n kanssa, eli ei toimi.
-app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../Views','/index.html'));
-});
-*/ 
+
+
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../Views', '/index.html'));
 })
@@ -368,20 +363,6 @@ app.post('/favorites-remove', (req, res) => {
 });
 
 
-// Set up multer middleware
-/*const upload = multer({
-  dest: 'uploads/', // Destination directory for uploaded files
-  limits: {
-    fileSize: 1024 * 1024 * 5 // 5 MB limit for file size
-  },
-  fileFilter: (req, file, cb) => {
-    // Check file type
-    if (!file.originalname.match(/\.(jpg|jpeg|png|gif)$/)) {
-      return cb(new Error('Only image files are allowed'));
-    }
-    cb(null, true);
-  }
-});*/
 // Define the upload directory
 const uploadDirectory = 'kuvat/uploads';
 
@@ -462,25 +443,6 @@ app.get('/search', (req, res) => {
   });
 });
 
-/*
-// Search route and handling
-app.get('/search', (req, res) => {
-  const query = req.query.q;
-  if (!query) {
-    res.status(400).json({ error: 'Missing search query' });
-    return;
-  }
-
-  const sql = `SELECT * FROM mydb.Resepti WHERE nimi LIKE '%${query}%' OR ainesosat LIKE '%${query}%' OR avainsanat LIKE '%${query}%'`;
-  db.query(sql, (err, results) => {
-    if (err) {
-      console.error('Error executing SQL query:', err);
-      res.status(500).json({ error: 'Internal server error' });
-      return;
-    }
-    res.json(results);
-  });
-});*/
 
 // Route to fetch recipe details based on ID
 app.get('/recipes/:id', (req, res) => {
@@ -497,9 +459,7 @@ app.get('/recipes/:id', (req, res) => {
     if (recipeResult.length === 0) {
       res.status(404).send('Recipe not found');
       return;
-    } //else {
-      //res.json(result[0]);
-    //}
+    }
 
     const recipeData = recipeResult[0];
 
@@ -660,40 +620,6 @@ app.get('/reseptituusin', (req, res) => {
   });
 });
 
-/*
-// Reseptin haku tietokannasta uusimpien reseptien osalta
-app.get('/reseptituusin', (req, res) => {
-  const query = 'SELECT * FROM resepti ORDER BY idResepti DESC LIMIT 2';
-  db.query(query, (err, results) => {
-    if (err) {
-      console.error('Virhe haettaessa uusimpia reseptejä:', err);
-      res.status(500).send('Virhe tietokantahaussa');
-      return;
-    }
-    res.json(results);
-  })
-})*/
-
-
-// Reseptin lisääminen tietokantaan
-/*
-app.post('/resepti', (req, res) => {
-  const { nimi, ainesosat, valmistuskuvaus, avainsanat, nakyvyys } = req.body;
-  // Oletetaan, että käyttäjän id ja sähköposti tunnistetaan kirjautumisen perusteella
-  const kayttajaId = // Kirjautuneen käyttäjän ID;
-  const kayttajaSahkoposti = // Kirjautuneen käyttäjän sähköposti;
-
-  const query = 'INSERT INTO resepti (nimi, ainesosat, valmistuskuvaus, avainsanat, Käyttäjä_idKäyttäjä, Käyttäjä_Sähköposti_sähköposti) VALUES (?, ?, ?, ?, ?, ?)';
-  db.query(query, [nimi, ainesosat, valmistuskuvaus, avainsanat, kayttajaId, kayttajaSahkoposti], (err, results) => {
-    if (err) {
-      console.error('Error adding recipe:', err);
-      res.status(500).send('Error adding recipe');
-      return;
-    }
-    res.send({ message: 'Recipe added succesfully', idResepti: results.insertId });
-  });
-});
-*/
 
 // Oletetaan, että käyttäjän id on tallennettu istuntoon
 app.get('/tarkista_admin', (req, res) => {
@@ -774,20 +700,6 @@ app.get('/resepti', (req, res) => {
   });
 });
 
-
-/*
-// Reseptin haku tietokannasta
-app.get('/resepti', (req, res) => {
-  const query = 'SELECT * FROM resepti ORDER BY idResepti DESC';
-  db.query(query, (err, results) => {
-    if (err) {
-      console.error('Virhe haettaessa reseptejä:', err);
-      res.status(500).send('Virhe tietokantahaussa');
-      return;
-    }
-    res.json(results);
-  })
-})*/
 
 // Route to access user profile
 app.get('/profile', (req, res) => { 
